@@ -245,7 +245,7 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 {% endfor %}
 </ul></div>
 <div class="liners">
-{% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" | reverse %}
+{% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" %}
 <section class="liner" id="tl{{ nos[i] }}" aria-labelledby="tlh{{ nos[i] }}"><header><span>TRACKLIST</span><h3 id="tlh{{ nos[i] }}">{{ nos[i] }} {{ zh[i] }}</h3></header><ol>
 {% for a in arts %}<li><a href="{{ a.url | relative_url }}"><i>{{ forloop.index }}</i><span class="tx"><b>{{ a.title }}</b><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 40 }}</span></span><em>{{ a.date_label | default: a.date | date: "%Y.%m" }}</em></a></li>
 {% endfor %}</ol></section>

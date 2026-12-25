@@ -1,6 +1,6 @@
 ---
 layout: null
-title: "My Passion｜I'm EN"
+title: "My Passion｜音樂成章｜I'm EN"
 description: "En Chiang 的 My Passion：聽過的演出現場，照片與影片。"
 permalink: /im-en/passion/
 ---
@@ -10,7 +10,7 @@ permalink: /im-en/passion/
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% seo title=false %}
-<title>My Passion｜I'm EN</title>
+<title>My Passion｜音樂成章｜I'm EN</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -26,40 +26,51 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
 .hero h1{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-size:64px;line-height:1.15}
 .hero p{margin:14px 0 0;max-width:640px;font-size:17px;line-height:1.8;color:#E3F4EC}
 .wall{display:flex;gap:56px 48px;padding:72px 64px 110px;flex-wrap:wrap;justify-content:center;background:#163A30}
-.tk{position:relative;width:340px;border:0;padding:0;background:none;font:inherit;color:#14306E;text-align:left;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .4s cubic-bezier(.2,.75,.2,1)}
-.tk:hover,.tk:focus-visible{transform:rotate(0) translateY(-6px)}
-.tk:focus-visible{outline:3px solid #FFB3C9;outline-offset:8px}
-.tk .pp{position:relative;z-index:1;display:block;background:#F6F1E6;box-shadow:0 22px 34px -16px rgba(0,0,0,.6)}
-.tk .pp::before,.tk .pp::after{content:"";position:absolute;bottom:84px;width:24px;height:24px;border-radius:50%;background:#163A30}
-.tk .pp::before{left:-12px}.tk .pp::after{right:-12px}
+.tk{position:relative;width:340px;color:#14306E;text-align:left;transform:rotate(var(--r,0deg));transition:transform .4s cubic-bezier(.2,.75,.2,1);perspective:1600px}
+.tk:hover,.tk:focus-within{transform:rotate(0) translateY(-6px)}
+.tk button{border:0;padding:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tk button:focus-visible{outline:3px solid #FFB3C9;outline-offset:4px}
+.tk .pp{position:relative;z-index:1;display:block;transform-style:preserve-3d;transition:transform .6s ease}
+.tk .front,.tk .tb{display:block;background:#F6F1E6;box-shadow:0 22px 34px -16px rgba(0,0,0,.6);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tk .front{position:relative}
+.tk .tb{position:absolute;inset:0;transform:rotateY(180deg);padding:26px 24px 34px;overflow:auto;overscroll-behavior:contain}
+.tk.on .pp{transform:rotateY(180deg)}
+.tk .front::before,.tk .front::after{content:"";position:absolute;bottom:84px;width:24px;height:24px;border-radius:50%;background:#163A30}
+.tk .front::before{left:-12px}.tk .front::after{right:-12px}
 .tk.many::before,.tk.many::after{content:"";position:absolute;inset:0;z-index:-1;background:#E9E1D0;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .tk.many::before{transform:rotate(4deg) translate(10px,6px)}.tk.many::after{transform:rotate(-3deg) translate(-8px,10px);background:#DCD2BE}
-.tk .v{position:relative;display:block;margin:14px 14px 0;aspect-ratio:9/13;overflow:hidden;background:#0b1622}
+.tk .v{position:relative;display:block;width:calc(100% - 28px);margin:14px 14px 0;aspect-ratio:9/13;overflow:hidden;background:#0b1622}
 .tk .v img,.tk .v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tk .adm{position:absolute;top:24px;left:24px;z-index:2;font-family:Anton,sans-serif;font-size:14px;letter-spacing:.1em;color:#fff;background:#D93A63;padding:2px 8px}
 .tk .stub{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:22px 14px 0;padding:16px 0 18px;border-top:2px dashed rgba(20,48,110,.35);transition:transform .3s ease-out;transform-origin:0 0}
-.tk:hover .stub{transform:rotate(-1.2deg)}
+.tk:hover .front .stub{transform:rotate(-1.2deg)}
 .tk .k{display:block;font-family:Outfit,sans-serif;font-size:11px;letter-spacing:.2em;color:#5A6E8F}
 .tk b{display:block;margin-top:2px;font-family:"Noto Serif TC",serif;font-size:22px}
 .tk .s{display:block;margin-top:4px;font-size:14px}
 .tk .meta{flex:0 0 auto;text-align:right;font-family:Outfit,sans-serif;font-size:13px;color:#5A6E8F;line-height:1.6}
-.tk .note{display:block;margin:0 14px;padding:0 0 18px;font-size:13px;line-height:1.7;color:#3A4F70}
+.tk .note{display:block;margin:0 14px;padding:0 0 18px;font-size:14px;line-height:1.8;color:#3A4F70;white-space:pre-line}
+.tk .note.long{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;padding:0;margin-bottom:8px}
+.tk .more,.tk .turn{display:inline-block;min-height:32px;font-size:13px;font-weight:500;color:#1E6B4E}
+.tk .more{margin:0 14px 16px;border-bottom:1px solid currentColor}
+.tk .full{display:block;margin-top:10px;font-size:14px;line-height:1.85;color:#3A4F70;white-space:pre-line}
+.tk .turn{margin-top:14px}
+.hero h1 .sep{font-weight:400;opacity:.6;margin:0 .1em}
 .lb{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(6,20,16,.95)}
 .lb[hidden]{display:none}
 .lb img,.lb video{max-width:90vw;max-height:86vh;object-fit:contain}
 .lb button{position:absolute;min-width:48px;min-height:48px;border:0;background:none;color:#F4F8FF;font-size:32px;cursor:pointer}
 .lb .x{top:14px;right:16px}.lb .pv{left:10px;top:50%;margin-top:-24px}.lb .nx{right:10px;top:50%;margin-top:-24px}
 @media (max-width:699px){.hero{padding:96px 20px 40px}.back{left:20px}.hero h1{font-size:40px}.wall{padding:48px 20px 72px;gap:44px}.tk{width:min(320px,86vw)}}
-@media (prefers-reduced-motion:reduce){.tk,.tk .stub{transition:none}}
+@media (max-width:699px){.hero h1{display:flex;flex-direction:column}.hero h1 .sep{display:none}}
+@media (prefers-reduced-motion:reduce){.tk,.tk .stub,.tk .pp{transition:none}}
 </style>
 </head>
 <body>
 {% assign d = site.data.passion %}
-<section class="hero"><a class="back" href="/">← I'M EN</a><span class="act">INTRO</span><h1>My Passion</h1>{% if d.intro and d.intro != "" %}<p>{{ d.intro }}</p>{% endif %}</section>
+<section class="hero"><a class="back" href="/">← I'M EN</a><span class="act">INTRO · 00</span><h1><span>My Passion</span><span class="sep">｜</span><span>音樂成章</span></h1>{% if d.intro and d.intro != "" %}<p>{{ d.intro }}</p>{% endif %}</section>
 <div class="wall">
 {% assign rs = "-3,2,-1.5,2.5,-2,1.5" | split: "," %}
 {% for sh in d.shows %}{% assign m0 = sh.media[0] %}{% assign r = forloop.index0 | modulo: 6 %}
-<button type="button" class="tk{% if sh.media.size > 1 %} many{% endif %}" style="--r:{{ rs[r] }}deg" data-i="{{ forloop.index0 }}" aria-label="{{ sh.artist }} {{ sh.title }}，打開照片與影片"><span class="pp"><span class="adm" aria-hidden="true">LIVE</span><span class="v">{% if m0.video and m0.video != "" %}<video src="{% include resolve_image.html src=m0.video %}" poster="{% include resolve_image.html src=m0.src %}" muted loop playsinline preload="metadata"></video>{% else %}<img src="{% include resolve_image.html src=m0.src %}" alt="" loading="lazy">{% endif %}</span><span class="stub"><span><span class="k">ARTIST</span><b>{{ sh.artist }}</b><span class="s">{{ sh.title }}</span></span><span class="meta">{{ sh.date }}<br>{{ sh.venue }}</span></span>{% if sh.note and sh.note != "" %}<span class="note">{{ sh.note }}</span>{% endif %}</span></button>
+{% assign lg = false %}{% if sh.note and sh.note.size > 90 %}{% assign lg = true %}{% endif %}<div class="tk{% if sh.media.size > 1 %} many{% endif %}" style="--r:{{ rs[r] }}deg"><span class="pp"><span class="front"><button type="button" class="v" data-i="{{ forloop.index0 }}" aria-label="{{ sh.artist }} {{ sh.title }}，打開照片與影片">{% if m0.video and m0.video != "" %}<video src="{% include resolve_image.html src=m0.video %}" poster="{% include resolve_image.html src=m0.src %}" muted loop playsinline preload="metadata"></video>{% else %}<img src="{% include resolve_image.html src=m0.src %}" alt="" loading="lazy">{% endif %}</button><span class="stub"><span><span class="k">ARTIST</span><b>{{ sh.artist }}</b><span class="s">{{ sh.title }}</span></span><span class="meta">{{ sh.date }}{% if sh.venue and sh.venue != "" %}<br>{{ sh.venue }}{% endif %}</span></span>{% if sh.note and sh.note != "" %}<span class="note{% if lg %} long{% endif %}">{{ sh.note }}</span>{% endif %}{% if lg %}<button type="button" class="more">翻到背面讀 ↻</button>{% endif %}</span>{% if lg %}<span class="tb" aria-hidden="true"><span class="k">NOTE</span><span class="full">{{ sh.note }}</span><button type="button" class="turn" tabindex="-1">↺ 翻回正面</button></span>{% endif %}</span></div>
 {% endfor %}
 </div>
 <script type="application/json" id="pm">[{% for sh in d.shows %}[{% for m in sh.media %}{"s":{{ m.src | jsonify }},"v":{{ m.video | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
@@ -74,9 +85,14 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
     st.appendChild(el);}
   function close(){lb.hidden=true;st.innerHTML='';if(from)from.focus();}
   function go(n){if(list.length<2)return;at=(at+n+list.length)%list.length;show();}
-  document.querySelectorAll('.tk').forEach(function(b){
+  document.querySelectorAll('.tk .v').forEach(function(b){
     b.addEventListener('click',function(){list=data[+b.getAttribute('data-i')]||[];if(!list.length)return;at=0;from=b;show();lb.hidden=false;lb.querySelector('.x').focus();});
     var v=b.querySelector('video');if(v){b.addEventListener('mouseenter',function(){var p=v.play();if(p&&p.catch)p.catch(function(){});});b.addEventListener('mouseleave',function(){v.pause();});}
+  });
+  document.querySelectorAll('.tk').forEach(function(t){
+    var bk=t.querySelector('.tb'),more=t.querySelector('.more'),turn=t.querySelector('.turn');if(!bk)return;
+    function flip(on){t.classList.toggle('on',on);bk.setAttribute('aria-hidden',on?'false':'true');turn.tabIndex=on?0:-1;more.tabIndex=on?-1:0;(on?turn:more).focus({preventScroll:true});}
+    more.addEventListener('click',function(){flip(true);});turn.addEventListener('click',function(){flip(false);});
   });
   lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.x'))close();else if(e.target.closest('.pv'))go(-1);else if(e.target.closest('.nx'))go(1);});
   document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});

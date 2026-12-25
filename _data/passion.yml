@@ -1,13 +1,226 @@
-intro: ""
+intro: ''
 shows:
-  - artist: ADOY
-    title: Drive Vol. 2
-    note: 《音樂成章》謝謝ADOY陪我一起玩!
-    date: 2025.07.13
-    venue: Legacy TERA
-    media:
-      - src: /images/passion-adoy-drive2-photo.jpg
-      - src: /images/passion-adoy-drive2-1.jpg
-        video: /images/passion-adoy-drive2-1.mp4
-      - src: /images/passion-adoy-drive2-2.jpg
-        video: /images/passion-adoy-drive2-2.mp4
+- artist: 田馥甄
+  title: 要去什麼地方 2026台北小巨蛋演唱會
+  date: 2026.12.12
+  venue: 台北小巨蛋
+  note: '田馥甄 妳了不起！
+
+    這是一場人生的領航🚩
+
+
+    坐著「大船」不知道「要去什麼地方」，
+
+    沿路看著「雲」和自我開始對話。
+
+
+    人生的航海日誌裡，
+
+    在「獨善其身」中找尋，在迷惘的軌跡下
+
+    也許做了「皆可」的選擇，「烏鴉」是八卦啊啊的看著，你「蹉跎」的在那些「日常」。
+
+
+    跌宕的潮起潮落，沒有指南針的答案，
+
+    開始在深淵裡迷惘、低潮，
+
+    出現無數的「魔鬼中的天使」，
+
+    也有愛恨裡的「你就不要想起我」的嬌氣，
+
+    又或許曾待在「無人知曉」的位置，無法坦然的存在，產生的匱乏感。
+
+
+    讓內心和潛意識都「底里歇斯」著，
+
+    「無用」的為對方或自己想一個好理由，
+
+    直到後來領悟該幫自己騰出一個「乾淨的房間」，好好地和自己獨處，斷捨那些「值得紀念的垃圾」，裡面也許藏了很多「諷刺的情書」是過往都不捨得的。
+
+
+    看著「懸日」，感受體內的「靜脈」、內在的「坍塌」，寧願自己「寂寞寂寞就好」，不用再跟任何人交代。
+
+
+    直到內觀後才發覺，「快樂」不難。
+
+    可以從生活開始調息又「或是一首歌」的點醒，終於明白「MY LOVE」也可以只跟自己。'
+  media:
+  - src: /images/passion-hebe-1.jpg
+  - src: /images/passion-hebe-2.jpg
+  - src: /images/passion-hebe-3.jpg
+  - src: /images/passion-hebe-4.jpg
+  - src: /images/passion-hebe-5.jpg
+  - src: /images/passion-hebe-6.jpg
+- artist: 椅子樂團
+  title: Rolling On, Marching On 十週年巡演
+  date: 2026.11.28
+  venue: Legacy Taichung
+  note: '每年都有一個日子值得期盼，
+
+    就是椅子的專場演出。
+
+
+    今年比較特別，周圍的議題都落在選舉。
+
+    當椅子唱起他們這十年所有的作品時，
+
+    讓我最想分享的是《島》。
+
+
+    有些結果，不見得能夠符合期望。
+
+    這次的流動都是被公民看見的，
+
+    洋流帶來的不只是一個城市的變化，
+
+    也讓人重新發起警示燈號，
+
+    重新思考我的生活、我的觀點、我的決定。
+
+
+    在演出身邊的新生代，也有意識地產生想法、關注選情。
+
+    也許心裡也會有一些想多說一點什麼的時候，
+
+    我們的立場都是在關心我們的國家。
+
+
+    也許換個角度，是有更適合的位置、可以有更多監督、當今天已經被人看見，所有人事物都會留下痕跡。
+
+
+    KEEP,
+
+    Rolling On, Marching On.'
+  media:
+  - src: /images/passion-chairs2-1.jpg
+    video: /images/passion-chairs2-1.mp4
+  - src: /images/passion-chairs2-2.jpg
+  - src: /images/passion-chairs2-3.jpg
+  - src: /images/passion-chairs2-4.jpg
+  - src: /images/passion-chairs2-5.jpg
+- artist: 無妄合作社
+  title: 我們搖滾——無妄合作社十週年演唱會
+  date: 2026.09.25
+  venue: Legacy Taichung
+  note: '認識無妄是在最深淵瀕臨死亡的時候
+
+    甚至已經想好告別式要配的歌《天堂》
+
+
+    今晚迎接無妄十週年的演出，
+
+    音樂裡帶著草根性生長、憤怒、憂鬱、哀愁，也感受對自己的和解、原諒、真誠。
+
+
+    腦海突然冒出，「凜然」。
+
+    也許無妄合作社對我是這樣的搖滾樂團，
+
+    把歌放在音符裡釋放，不用圈養情緒，而是相互共存。
+
+
+    謝謝無妄合作社在台中的加演，
+
+    謝謝我在那。'
+  media:
+  - src: /images/passion-wuwang-1.jpg
+  - src: /images/passion-wuwang-2.jpg
+    video: /images/passion-wuwang-2.mp4
+  - src: /images/passion-wuwang-3.jpg
+- artist: 南西肯恩・傻子與白痴
+  title: Legacy Presents 秋分：完美的平衡
+  date: 2026.09.23
+  venue: Legacy Taipei
+  note: '秋季從立秋開始、至霜降結束，
+
+    而秋分剛好落在這三個月的正中間，
+
+    把秋天「平分」成兩半。
+
+
+    一半是南西肯恩，
+
+    一半是傻子與白痴，
+
+    剛剛好的一半。'
+  media:
+  - src: /images/passion-autumn-1.jpg
+  - src: /images/passion-autumn-2.jpg
+    video: /images/passion-autumn-2.mp4
+- artist: 洪佩瑜
+  title: 開了又開 巡迴演唱會
+  date: 2026.09.05
+  venue: Legacy Taichung
+  note: '2024｜都市女聲
+
+    那場洪佩瑜用歌聲說了一個故事，
+
+    當時總感覺她心裡有很多話想說，
+
+    擔心說了又會回到渺小的自己。
+
+
+    2026 ｜ 開了又開
+
+    這場洪佩瑜用歌聲唱了她的破繭，
+
+    用不同的曲風來深掘靜心看自己，
+
+    像是告訴2024年的自己，
+
+    沒事 我找到妳了，別怕。'
+  media:
+  - src: /images/passion-hongpeiyu-1.jpg
+    video: /images/passion-hongpeiyu-1.mp4
+- artist: 黃玠
+  title: 全是玠的人生派對
+  date: 2026.01.17
+  venue: ''
+  note: '即將46歲的黃玠
+
+    而我回到當時的25歲'
+  media:
+  - src: /images/passion-huangjie-1.jpg
+    video: /images/passion-huangjie-1.mp4
+- artist: 椅子樂團
+  title: 愛的對白 Love Dialogue Tour 2026
+  date: 2026.01.03
+  venue: Legacy Taichung
+  note: '-
+
+    2026 第一場演出
+
+    椅子樂團《愛的告白》
+
+
+    歌曲是詠靖寫給仲穎的歌〈阿May〉
+
+    這首像在給仲穎照亮他的黑暗。
+
+    歌詞裡頭還有重慶森林的畫面，講述著一個人的孤獨。
+
+    -
+
+    《重慶森林》
+
+    如果記憶是一個罐頭，我希望這一個罐頭不會過期；如果一定要加一個日子，我希望是『一萬年』。
+
+
+    記憶罐頭，也許有些被淘汰、更新、丟棄，
+
+    在某些片刻，你還是會記起那個美好片段，也許就好了吧，祝好。'
+  media:
+  - src: /images/passion-chairs1-1.jpg
+    video: /images/passion-chairs1-1.mp4
+- artist: ADOY
+  title: Drive Vol. 2
+  note: 《音樂成章》謝謝ADOY陪我一起玩!
+  date: 2025.07.13
+  venue: Legacy TERA
+  media:
+  - src: /images/passion-adoy-drive2-photo.jpg
+  - src: /images/passion-adoy-drive2-1.jpg
+    video: /images/passion-adoy-drive2-1.mp4
+  - src: /images/passion-adoy-drive2-2.jpg
+    video: /images/passion-adoy-drive2-2.mp4
