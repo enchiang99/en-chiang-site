@@ -156,6 +156,35 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields: *article_fields
 
+  # ---------- My Passion：聽過的演出（INTRO 的延伸），每場演出一張票根 ----------
+  - name: "passion"
+    label: "My Passion（演出票根）"
+    files:
+      - name: "passion"
+        label: "My Passion"
+        file: "_data/passion.yml"
+        fields:
+          - { label: "頁面開頭一句話（選填）", name: "intro", widget: text, required: false }
+          - label: "演出"
+            name: "shows"
+            widget: list
+            summary: "{{fields.artist}} {{fields.title}}"
+            collapsed: true
+            hint: "最上面的會排在最前面"
+            fields:
+              - { label: "演出者", name: "artist", widget: string }
+              - { label: "演出名稱", name: "title", widget: string, required: false }
+              - { label: "日期（例如 2025.07.13）", name: "date", widget: string, required: false }
+              - { label: "場地", name: "venue", widget: string, required: false }
+              - { label: "一句話（選填，印在票根下方）", name: "note", widget: string, required: false }
+              - label: "照片與影片（第一個當票根封面）"
+                name: "media"
+                widget: list
+                collapsed: true
+                fields:
+                  - { label: "照片（影片的話放影片封面）", name: "src", widget: image }
+                  - { label: "影片檔（選填，mp4，建議 10MB 以內）", name: "video", widget: file, required: false }
+
   # ---------- 關於商業：四個真實分類，各對應一個資料檔，架構完全比照原網站 ----------
   - name: "business"
     label: "關於商業"

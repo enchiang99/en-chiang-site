@@ -1,0 +1,13 @@
+intro: ""
+shows:
+  - artist: ADOY
+    title: Drive Vol. 2
+    note: 《音樂成章》謝謝ADOY陪我一起玩!
+    date: 2025.07.13
+    venue: Legacy TERA
+    media:
+      - src: /images/passion-adoy-drive2-photo.jpg
+      - src: /images/passion-adoy-drive2-1.jpg
+        video: /images/passion-adoy-drive2-1.mp4
+      - src: /images/passion-adoy-drive2-2.jpg
+        video: /images/passion-adoy-drive2-2.mp4
