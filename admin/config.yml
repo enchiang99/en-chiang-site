@@ -161,7 +161,7 @@ collections:
     label: "關於商業"
     files:
       - name: "brand-design"
-        label: "① 創意平面 Creative Graphics"
+        label: "① 創意設計 Creative Graphics"
         file: "_data/business/brand-design.yml"
         fields: &photo_biz_fields
           - label: "子分類標籤（例如 美髮／餐飲）"
