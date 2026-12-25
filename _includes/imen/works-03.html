@@ -4,7 +4,8 @@
 <div class="wk"><section class="demo"><div class="stage sopen green"><ul class="rack">
 {%- for al in d.albums -%}{%- if al.page == "ip" -%}{%- continue -%}{%- endif -%}
 {%- assign dom = al.link | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first -%}
+{%- assign inl = false -%}{%- assign c1 = al.link | slice: 0 -%}{%- if c1 == "/" -%}{%- assign inl = true -%}{%- endif -%}
 {%- assign cv = al.cover | default: al.photos[0].src -%}
-<li class="rk">{% if al.link %}<a class="rk-a" href="{{ al.link }}" target="_blank" rel="noopener">{% else %}<div class="rk-a">{% endif %}<span class="rk-v" aria-hidden="true"></span><span class="rk-s">{% if cv %}<img src="{% include resolve_image.html src=cv %}" alt="">{% endif %}</span>{% if al.link %}</a>{% else %}</div>{% endif %}<div class="rk-m"><h2>{{ al.title }}</h2>{% if al.link %}<a href="{{ al.link }}" target="_blank" rel="noopener">{{ dom }} ↗</a>{% endif %}</div></li>
+<li class="rk">{% if al.link %}<a class="rk-a" href="{{ al.link }}"{% unless inl %} target="_blank" rel="noopener"{% endunless %}>{% else %}<div class="rk-a">{% endif %}<span class="rk-v" aria-hidden="true"></span><span class="rk-s">{% if cv %}<img src="{% include resolve_image.html src=cv %}" alt="">{% endif %}</span>{% if al.link %}</a>{% else %}</div>{% endif %}<div class="rk-m"><h2>{{ al.title }}</h2>{% if al.link %}{% if inl %}<a href="{{ al.link }}">優化前後 →</a>{% else %}<a href="{{ al.link }}" target="_blank" rel="noopener">{{ dom }} ↗</a>{% endif %}{% endif %}</div></li>
 {%- endfor -%}
 </ul></div></section></div>

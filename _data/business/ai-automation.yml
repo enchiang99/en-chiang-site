@@ -51,6 +51,11 @@ albums:
     social_links:
       - platform: instagram
         url: https://www.instagram.com/yanxianglou/
+  - title: tenland｜UIUX優化
+    services: UI/UX
+    page: site
+    cover: /im-en/assets/site-tenland-uiux.jpg
+    link: /im-en/03/tenland-uiux/
   - title: V總監
     page: ip
     cover: /im-en/assets/ip-v.png
