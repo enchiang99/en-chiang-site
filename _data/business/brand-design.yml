@@ -50,9 +50,13 @@ albums:
     photos:
       - src: /images/tenland-christmas-gift-tree.jpg
         caption: null
+        video: /images/tenland-christmas-gift-tree.mp4
       - src: /images/tenland-11.jpg
         caption: null
+        video: /images/tenland-11.mp4
       - src: /images/tenland-1111-top5.jpg
         caption: null
+        video: /images/tenland-1111-top5.mp4
       - src: /images/tenland-1111-our-picks.jpg
         caption: null
+        video: /images/tenland-1111-our-picks.mp4

@@ -32,7 +32,9 @@ description: "En Chiang，台中商業人像攝影。形象、醫療、餐飲、
           <div class="album-carousel-track">
             {% for photo in album.photos %}
             <figure class="album-carousel-slide">
-              {% if forloop.first %}
+              {% if photo.video %}
+              <video class="album-mp4" {% if forloop.first %}src{% else %}data-src{% endif %}="{% include resolve_image.html src=photo.video %}"{% if photo.src %} poster="{% include resolve_image.html src=photo.src %}"{% endif %} muted loop playsinline{% if forloop.first %} autoplay{% endif %} preload="{% if forloop.first %}metadata{% else %}none{% endif %}" aria-label="{{ photo.caption | default: album.title }}"></video>
+              {% elsif forloop.first %}
               <img src="{% include resolve_image.html src=photo.src %}" alt="{{ photo.caption | default: album.title }}" loading="lazy" decoding="async">
               {% else %}
               <img data-src="{% include resolve_image.html src=photo.src %}" alt="{{ photo.caption | default: album.title }}" loading="lazy" decoding="async">

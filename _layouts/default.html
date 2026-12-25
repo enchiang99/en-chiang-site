@@ -154,6 +154,12 @@
         iframe.src = iframe.getAttribute('data-src');
         iframe.removeAttribute('data-src');
       }
+      /* 上傳的 mp4 影片：滑到那張才載入 */
+      var video = slide.querySelector('video[data-src]');
+      if(video){
+        video.src = video.getAttribute('data-src');
+        video.removeAttribute('data-src');
+      }
     }
     function setup(carousel){
       var track = carousel.querySelector('.album-carousel-track');
@@ -174,6 +180,11 @@
         var nextSlide = slides[(index + 1) % slides.length];
         if(nextSlide) loadSlideImage(nextSlide); // 預先載入下一張，切換時比較不會有空白
         render();
+        /* mp4 影片只播目前這一張，其他暫停 */
+        slides.forEach(function(sl, i){
+          var v = sl.querySelector('video.album-mp4'); if(!v) return;
+          if(i === index){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else v.pause();
+        });
       }
       function next(){ goTo(index + 1); }
       function resetTimer(){

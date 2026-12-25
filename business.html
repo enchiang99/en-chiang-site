@@ -46,6 +46,8 @@ description: "En Chiang，喜歡有溫度的做品牌，即便有些商業透過
                 <iframe data-src="https://www.youtube.com/embed/{{ vid }}?autoplay=1&mute=1&loop=1&playlist={{ vid }}&controls=0&modestbranding=1&playsinline=1&rel=0" title="{{ photo.caption | default: album.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 {% endif %}
               </div>
+              {% elsif photo.video %}
+              <video class="album-mp4" {% if forloop.first %}src{% else %}data-src{% endif %}="{% include resolve_image.html src=photo.video %}"{% if photo.src %} poster="{% include resolve_image.html src=photo.src %}"{% endif %} muted loop playsinline{% if forloop.first %} autoplay{% endif %} preload="{% if forloop.first %}metadata{% else %}none{% endif %}" aria-label="{{ photo.caption | default: album.title }}"></video>
               {% else %}
               {% if forloop.first %}
               <img src="{% include resolve_image.html src=photo.src %}" alt="{{ photo.caption | default: album.title }}" loading="lazy" decoding="async">
@@ -160,6 +162,8 @@ description: "En Chiang，喜歡有溫度的做品牌，即便有些商業透過
                 <iframe data-src="https://www.youtube.com/embed/{{ vid }}?autoplay=1&mute=1&loop=1&playlist={{ vid }}&controls=0&modestbranding=1&playsinline=1&rel=0" title="{{ photo.caption | default: album.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 {% endif %}
               </div>
+              {% elsif photo.video %}
+              <video class="album-mp4" {% if forloop.first %}src{% else %}data-src{% endif %}="{% include resolve_image.html src=photo.video %}"{% if photo.src %} poster="{% include resolve_image.html src=photo.src %}"{% endif %} muted loop playsinline{% if forloop.first %} autoplay{% endif %} preload="{% if forloop.first %}metadata{% else %}none{% endif %}" aria-label="{{ photo.caption | default: album.title }}"></video>
               {% else %}
               {% if forloop.first %}
               <img src="{% include resolve_image.html src=photo.src %}" alt="{{ photo.caption | default: album.title }}" loading="lazy" decoding="async">

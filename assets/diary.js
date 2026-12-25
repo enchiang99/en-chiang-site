@@ -33,6 +33,14 @@
     return BASE + (s.charAt(0) === '/' ? s : '/' + s);
   }
   function ytThumb(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
+  // 照片欄位：有 YouTube ID → 影片；有上傳 mp4（video 欄位）→ 直接播放的影片，照片當封面；否則一般照片
+  function photoItem(p) {
+    var v = cleanId(p.video_id);
+    if (v) return { yt: v };
+    var mp4 = String(p.video || '').trim();
+    if (mp4) return { src: src(p.src), mp4: src(mp4) };
+    return p.src ? { src: src(p.src) } : null;
+  }
   function svg(path, size) {
     var ns = 'http://www.w3.org/2000/svg';
     var s = document.createElementNS(ns, 'svg');
@@ -80,25 +88,21 @@
   var ALBUMS = {};
   var albumSeq = 0;
   function makeAlbum(title, items, links) {
-    items = items.filter(function (it) { return it && (it.src || it.yt); });
+    items = items.filter(function (it) { return it && (it.src || it.yt || it.mp4); });
     if (!items.length) return null;
     var id = 'm' + (albumSeq++);
-    var imgs = items.filter(function (i) { return i.src; }).length;
+    var imgs = items.filter(function (i) { return i.src && !i.mp4; }).length;
     var vids = items.length - imgs;
     var first = items[0];
     var count = imgs && vids ? imgs + ' 張・影片 ' + vids + ' 支' : imgs ? imgs + ' 張' : (vids > 1 ? '影片 ' + vids + ' 支' : '影片');
     links = links || [];
     ALBUMS[id] = { title: title, items: items, links: links };
-    return { id: id, title: title, cover: first.src || ytThumb(first.yt), video: !first.src, count: count, links: links };
+    return { id: id, title: title, cover: first.src || (first.yt ? ytThumb(first.yt) : ''), video: !first.src || !!first.mp4, count: count, links: links };
   }
   function albumOrb(a) {
     if (a.hidden === true || a.hidden === 'true') return null; // 後台勾「隱藏這本相簿」
     var items = [];
-    (a.photos || []).forEach(function (p) {
-      var v = cleanId(p.video_id);
-      if (v) items.push({ yt: v });
-      else if (p.src) items.push({ src: src(p.src) });
-    });
+    (a.photos || []).forEach(function (p) { var it = photoItem(p); if (it) items.push(it); });
     if (cleanId(a.video_id)) items.push({ yt: cleanId(a.video_id) });
     var links = socialLinks(a.social_links);
     // 「立即查看」主要連結：跟社群連結不重複時，排在第一顆，用地球圖示
@@ -136,7 +140,7 @@
     var url = link && !SOCIAL_HOST.test(link) ? link : '';
     var host = url ? url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '') : (handle ? '@' + handle.replace(/^@/, '') : '');
     var items = [];
-    (a.photos || []).forEach(function (p) { var v = cleanId(p.video_id); if (v) items.push({ yt: v }); else if (p.src) items.push({ src: src(p.src) }); });
+    (a.photos || []).forEach(function (p) { var it = photoItem(p); if (it) items.push(it); });
     if (cleanId(a.video_id)) items.push({ yt: cleanId(a.video_id) });
     var album = makeAlbum(name, items, links);
     if (!url && !album && !links.length) return null;
@@ -563,7 +567,16 @@
       prev.style.visibility = n > 0 ? 'visible' : 'hidden';
       next.style.visibility = n < total - 1 ? 'visible' : 'hidden';
     }
-    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+    // 上傳的 mp4：只播目前這一張，滑走就暫停
+    function playVisible() {
+      var n = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      Array.prototype.forEach.call(track.children, function (sl, i) {
+        var v = sl.querySelector('video.mp4'); if (!v) return;
+        if (i === n && !reduceMotion) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause();
+      });
+    }
+    var playT = 0;
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); clearTimeout(playT); playT = setTimeout(playVisible, 160); }, { passive: true });
     function step(d) { track.scrollBy({ left: d * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' }); }
     prev.addEventListener('click', function () { step(-1); });
     next.addEventListener('click', function () { step(1); });
@@ -581,7 +594,14 @@
       track.innerHTML = ''; total = a.items.length;
       a.items.forEach(function (it, i) {
         var s = el('div', 'slide');
-        if (it.src) {
+        if (it.mp4) {
+          var mv = document.createElement('video');
+          mv.src = it.mp4; if (it.src) mv.poster = it.src;
+          mv.muted = true; mv.loop = true; mv.controls = true; mv.preload = 'metadata';
+          mv.setAttribute('playsinline', ''); mv.setAttribute('aria-label', a.title + '（' + (i + 1) + '）');
+          mv.className = 'mp4';
+          s.appendChild(mv);
+        } else if (it.src) {
           var im = el('img'); im.alt = a.title + '（' + (i + 1) + '）'; im.loading = i < 2 ? 'eager' : 'lazy'; im.decoding = 'async'; im.src = it.src;
           s.appendChild(im);
         } else {
@@ -600,7 +620,7 @@
         }
         track.appendChild(s);
       });
-      node.hidden = false; track.scrollLeft = 0; update(); close.focus();
+      node.hidden = false; track.scrollLeft = 0; update(); playVisible(); close.focus();
     }
     return { node: node, open: open, close: closeV, step: step };
   }

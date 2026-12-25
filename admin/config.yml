@@ -189,6 +189,11 @@ collections:
                 fields:
                   - { label: "照片", name: "src", widget: image, required: false }
                   - { label: "說明文字（選填）", name: "caption", widget: string, required: false }
+                  - label: "影片檔（選填，上傳 mp4）"
+                    name: "video"
+                    widget: file
+                    required: false
+                    hint: "上傳 mp4 影片，網站會直接播放（自動靜音、循環），上面那張照片會當影片的封面。建議 1080×1920 以下、每支 10MB 以內，太大的檔案手機會載很久。有填 YouTube 影片 ID 的話，會優先播 YouTube。"
                   - label: "這張照片的動態效果（選填，填 YouTube 影片 ID）"
                     name: "video_id"
                     widget: string
