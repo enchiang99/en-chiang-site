@@ -3,6 +3,7 @@ categories:
     label: 美髮 ｜ Salon
   - id: sub-1787479289808
     label: 餐飲 | Restaurant
+  - label: 營養保健｜tenland
 albums:
   - title: 圈圈 Chuan Chuan Studio
     category: sub-1787241879912
@@ -24,7 +25,7 @@ albums:
       - src: /images/93-四-94-五-.png
         caption: null
         video_id: 3dUnXFX8wK0
-  - title: 日日敘 Hihijoyakinuku
+  - title: 日日敘 Hihijoyakiniku
     category: sub-1787479289808
     link: null
     photos:
@@ -43,3 +44,15 @@ albums:
       - src: ""
         caption: null
         video_id: f8ZNPtYJLtE
+  - title: tenland
+    category: 營養保健｜tenland
+    link: null
+    photos:
+      - src: /images/tenland-christmas-gift-tree.jpg
+        caption: null
+      - src: /images/tenland-11.jpg
+        caption: null
+      - src: /images/tenland-1111-top5.jpg
+        caption: null
+      - src: /images/tenland-1111-our-picks.jpg
+        caption: null
