@@ -1,60 +1,12 @@
 categories:
+  - label: 營養保健｜Nutrition
   - id: sub-1787241879912
     label: 美髮 ｜ Salon
   - id: sub-1787479289808
     label: 餐飲 | Restaurant
-  - label: 營養保健｜tenland
 albums:
-  - title: 圈圈 Chuan Chuan Studio
-    category: sub-1787241879912
-    link: null
-    photos:
-      - src: https://enchiang.com/images/IMG_9491.png
-        caption: null
-      - src: https://enchiang.com/images/IMG_9490.png
-        caption: null
-  - title: 阿米秀廚房｜Imissyoukitchen
-    category: sub-1787479289808
-    link: null
-    photos:
-      - src: /images/四款招牌 一起上街.jpg
-        caption: null
-      - src: /images/1.jpg
-        caption: null
-        video_id: ZFVC9cjDhLg
-      - src: /images/93-四-94-五-.png
-        caption: null
-        video_id: 3dUnXFX8wK0
-  - title: 日日敘 Hihijoyakiniku
-    category: sub-1787479289808
-    link: null
-    photos:
-      - src: ""
-        caption: null
-        video_id: -4gZvXh5tSg
-      - src: ""
-        caption: null
-        video_id: GXRzpClJhr8
-      - src: ""
-        caption: null
-        video_id: pE1zhqjibNA
-      - src: ""
-        caption: null
-        video_id: f8ZNPtYJLtE
-      - src: ""
-        caption: null
-        video_id: kQYeH2bgLW8
-      - src: ""
-        caption: null
-        video_id: KSUTvXoRilI
-      - src: ""
-        caption: null
-        video_id: 6_so2voD5a0
-      - src: ""
-        caption: null
-        video_id: r8HBFnThEts
-  - title: tenland
-    category: 營養保健｜tenland
+  - title: 天嵐里物｜tenland
+    category: 營養保健｜Nutrition
     link: null
     photos:
       - src: /images/tenland-christmas-gift-tree.jpg
@@ -69,3 +21,50 @@ albums:
       - src: /images/tenland-1111-our-picks.jpg
         caption: null
         video: /images/tenland-1111-our-picks.mp4
+  - title: 圈圈 Chuan Chuan Studio
+    category: sub-1787241879912
+    link: null
+    photos:
+      - src: https://enchiang.com/images/IMG_9491.png
+        caption: null
+      - src: https://enchiang.com/images/IMG_9490.png
+        caption: null
+  - title: 日日敘 Hihijoyakiniku
+    category: sub-1787479289808
+    link: null
+    photos:
+      - src: /images/日日敘 5_4 Seamless Carousel｜01.jpg
+        caption: null
+      - src: /images/日日敘 5_4 Seamless Carousel｜02.jpg
+        caption: null
+      - src: /images/日日敘 5_4 Seamless Carousel｜04.jpg
+        caption: null
+      - src: /images/日日敘 5_4 Seamless Carousel｜05.jpg
+        caption: null
+      - src: ""
+        caption: null
+        video_id: r8HBFnThEts
+      - src: ""
+        caption: null
+        video_id: 6_so2voD5a0
+      - src: ""
+        caption: null
+        video_id: GXRzpClJhr8
+      - src: ""
+        caption: null
+        video_id: f8ZNPtYJLtE
+      - src: ""
+        caption: null
+        video_id: kQYeH2bgLW8
+  - title: 阿米秀廚房｜Imissyoukitchen
+    category: sub-1787479289808
+    link: null
+    photos:
+      - src: /images/四款招牌 一起上街.jpg
+        caption: null
+        video_id: Uqos1bFvwcs
+      - src: /images/93-四-94-五-.png
+        caption: null
+      - src: /images/1.jpg
+        caption: null
+        video_id: ZDxAEE0utO4
