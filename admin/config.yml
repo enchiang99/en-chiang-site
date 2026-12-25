@@ -181,6 +181,8 @@ collections:
               - { label: "相簿標題", name: "title", widget: string }
               - { label: "屬於哪個子分類（直接填上面打的「顯示名稱」文字即可，一字不差）", name: "category", widget: string, required: false }
               - { label: "外部連結（選填，例如 IG）", name: "link", widget: string, required: false }
+              - { label: "新版網站封面（選填，空白就用第一張照片）", name: "cover", widget: image, required: false }
+              - { label: "直式窄卡（照片是直的時候打勾）", name: "tall", widget: boolean, required: false, default: false }
               - label: "照片"
                 name: "photos"
                 widget: list
@@ -188,6 +190,7 @@ collections:
                 collapsed: true
                 fields:
                   - { label: "照片", name: "src", widget: image, required: false }
+                  - { label: "新版網站縮圖（選填，空白就用上面的照片）", name: "thumb", widget: image, required: false }
                   - { label: "說明文字（選填）", name: "caption", widget: string, required: false }
                   - label: "影片檔（選填，上傳 mp4）"
                     name: "video"
@@ -231,6 +234,16 @@ collections:
               - { label: "屬於哪個子分類（直接填上面打的「顯示名稱」文字即可，一字不差）", name: "category", widget: string, required: false }
               - { label: "網站網址（官網作品填這裡，卡片會出現「前往網站」）", name: "link", widget: string, required: false }
               - { label: "執行項目（例如：官網製作・UI/UX 優化・社群串接）", name: "services", widget: string, required: false }
+              - label: "顯示在新版網站哪一頁"
+                name: "page"
+                widget: select
+                required: false
+                default: "site"
+                options:
+                  - { label: "03 官網品牌形象", value: "site" }
+                  - { label: "05 IP 個人打造", value: "ip" }
+              - { label: "新版網站封面（官網截圖或 IP 頭像）", name: "cover", widget: image, required: false }
+              - { label: "進度（選填，例如 執行中；有填就不顯示連結）", name: "status", widget: string, required: false }
               - label: "社群圖示（IG／YT／TikTok／FB／Threads，各自可設定連結）"
                 name: "social_links"
                 widget: list
@@ -282,5 +295,6 @@ collections:
             collapsed: true
             fields:
               - { label: "YouTube 影片 ID（網址 v= 後面那串）", name: "youtube_id", widget: string }
-              - { label: "說明文字", name: "caption", widget: string, required: false }
+              - { label: "說明文字（品牌名稱 · 分類，例如：燒肉天皇 ｜ tennoyakiniku · 餐廳｜Restaurant）", name: "caption", widget: string, required: false }
+              - { label: "唱片封面（選填，同品牌第一支有填就好，空白用 YouTube 縮圖）", name: "cover", widget: image, required: false }
               - { label: "屬於哪個分類（直接填分類的「顯示名稱」文字即可，一字不差）", name: "category", widget: string, required: false }

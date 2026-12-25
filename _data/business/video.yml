@@ -7,6 +7,7 @@ categories:
     label: 文創｜CCI
 videos:
   - youtube_id: m_wVqrJGq1M
+    cover: /im-en/assets/p-yakiniku.jpg
     caption: 燒肉天皇 ｜ tennoyakiniku · 餐廳｜Restaurant
     category: restaurant
   - youtube_id: KFhMifh_CnI
@@ -19,12 +20,14 @@ videos:
     caption: 燒肉天皇 ｜ tennoyakiniku · 餐廳｜Restaurant
     category: restaurant
   - youtube_id: AOEGVhJfdY8
+    cover: /im-en/assets/p-clinic.jpg
     caption: 昕澄診所 Omni Clinic · 醫療｜Clinic
     category: clinic
   - youtube_id: F0DuDXXKgDs
     caption: 昕澄診所 Omni Clinic · 醫療｜Clinic
     category: clinic
   - youtube_id: unUTtDJ-7OM
+    cover: /im-en/assets/v-mucheng.jpg
     caption: 沐澄診所 LITHE CLINIC · 醫療｜Clinic
     category: clinic
   - youtube_id: NJBfao-XAoY
@@ -34,5 +37,6 @@ videos:
     caption: 沐澄診所 LITHE CLINIC · 醫療｜Clinic
     category: clinic
   - youtube_id: VGE-mDsUXVk
+    cover: /im-en/assets/v-nvb.jpg
     caption: NVB · 文創｜CCI
     category: cci

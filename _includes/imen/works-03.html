@@ -1,0 +1,10 @@
+{%- assign d = site.data.business["ai-automation"] -%}
+{%- assign lines = d.intro | newline_to_br | split: "<br />" -%}
+<p class="intro">{%- assign first = true -%}{%- for l in lines -%}{%- assign t = l | strip -%}{%- if t != "" -%}{%- unless first -%}<br>{%- endunless -%}{{ t }}{%- assign first = false -%}{%- endif -%}{%- endfor -%}</p></section>
+<div class="wk"><section class="demo"><div class="stage sopen green"><ul class="rack">
+{%- for al in d.albums -%}{%- if al.page == "ip" -%}{%- continue -%}{%- endif -%}
+{%- assign dom = al.link | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first -%}
+{%- assign cv = al.cover | default: al.photos[0].src -%}
+<li class="rk">{% if al.link %}<a class="rk-a" href="{{ al.link }}" target="_blank" rel="noopener">{% else %}<div class="rk-a">{% endif %}<span class="rk-v" aria-hidden="true"></span><span class="rk-s">{% if cv %}<img src="{% include resolve_image.html src=cv %}" alt="">{% endif %}</span>{% if al.link %}</a>{% else %}</div>{% endif %}<div class="rk-m"><h2>{{ al.title }}</h2>{% if al.link %}<a href="{{ al.link }}" target="_blank" rel="noopener">{{ dom }} ↗</a>{% endif %}</div></li>
+{%- endfor -%}
+</ul></div></section></div>

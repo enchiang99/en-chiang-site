@@ -13,6 +13,7 @@ albums:
 - title: 個人形象 | Personal Image
   category: main-1787480895643
   link: null
+  cover: /im-en/assets/p-portrait.jpg
   photos:
   - src: https://enchiang.com/images/R0008965.JPG
     caption: null
@@ -25,6 +26,7 @@ albums:
 - title: 婚禮 ｜ Wedding
   category: main-1787480537243
   link: null
+  cover: /im-en/assets/p-wedding.jpg
   photos:
   - src: https://enchiang.com/images/R0001533.JPG
     caption: null
@@ -45,6 +47,7 @@ albums:
 - title: 昕澄診所｜ Omni Clinic
   category: main-1787481012959
   link: null
+  cover: /im-en/assets/p-clinic.jpg
   photos:
   - src: https://enchiang.com/images/1768026543000_R0010078.jpg
     caption: null
@@ -57,6 +60,7 @@ albums:
 - title: 燒肉天皇｜ Tennoyakiniku
   category: main-1787481033366
   link: null
+  cover: /im-en/assets/p-yakiniku.jpg
   photos:
   - src: https://enchiang.com/images/R0003321.jpg
     caption: null
@@ -79,6 +83,7 @@ albums:
 - title: Miss Florrie floral studio
   category: main-1787306460605
   link: null
+  cover: /im-en/assets/p-floral.jpg
   photos:
   - src: https://enchiang.com/images/R0002860.JPG
     caption: IG：@missflorrietw

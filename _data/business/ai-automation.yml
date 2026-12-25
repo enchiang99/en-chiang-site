@@ -12,6 +12,8 @@ albums:
   - title: 孝子貓 | omg_workhard
     category: sub-1788772697857
     services: 社群自動生成串接
+    page: ip
+    cover: /im-en/assets/ip-omg.png
     link: https://www.youtube.com/@omg_workhard/shorts
     social_links:
       - platform: youtube
@@ -34,6 +36,8 @@ albums:
   - title: 日日敘 | hihijoyakiniku
     category: 日日敘 | hihijoyakiniku
     services: 官網製作
+    page: site
+    cover: /im-en/assets/site-hihijo.jpg
     link: https://hihijoyakiniku.com/
     social_links:
       - platform: instagram
@@ -41,7 +45,17 @@ albums:
   - title: 炎香樓 | yanxianglou
     category: 炎香樓 | yanxianglou
     services: 官網製作
+    page: site
+    cover: /im-en/assets/site-yanxianglou.jpg
     link: https://yanxianglou.com.tw/
     social_links:
       - platform: instagram
         url: https://www.instagram.com/yanxianglou/
+  - title: V總監
+    page: ip
+    cover: /im-en/assets/ip-v.png
+    status: 執行中
+  - title: 花總
+    page: ip
+    cover: /im-en/assets/ip-hua.png
+    status: 執行中

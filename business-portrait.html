@@ -1,97 +1,17 @@
 ---
-layout: default
-title: 商業人像
+layout: null
 permalink: /business-portrait.html
-description: "En Chiang，台中商業人像攝影。形象、醫療、餐飲、婚禮、花藝等品牌的人像作品。"
+sitemap: false
 ---
-{% assign brand = site.data.business['brand'] %}
-
-<div class="business-inner">
-  <a class="article-back" href="{{ site.baseurl }}/business.html">← 回到關於商業</a>
-  <div class="section-head" style="text-align:left; padding-top:0; margin-bottom:10px;">
-    <div class="label">Business</div>
-    <h1>商業人像攝影｜Photography</h1>
-  </div>
-
-  <div class="biz-section" id="biz-brand">
-    <div class="video-tabs" data-filter-group="brand">
-      <span class="video-tab active" data-filter-key="all">全部</span>
-      {% for cat in brand.categories %}
-      {% assign key = cat.id | default: cat.label %}
-      <span class="video-tab" data-filter-key="{{ key }}">{{ cat.label }}</span>
-      {% endfor %}
-    </div>
-    <div class="biz-albums" data-filter-target="brand">
-      {% for album in brand.albums %}
-      {% assign album_key = album.category | default: "all" %}
-      <div class="biz-album" data-category="{{ album_key }}">
-        <div class="album-title">{{ album.title }}</div>
-        {% if album.link %}<a class="album-link" href="{{ album.link }}" target="_blank" rel="noopener">立即查看 →</a>{% endif %}
-        {% assign total_slides = album.photos.size %}{% if album.video_id %}{% assign total_slides = total_slides | plus: 1 %}{% endif %}
-        <div class="album-carousel">
-          <div class="album-carousel-track">
-            {% for photo in album.photos %}
-            <figure class="album-carousel-slide">
-              {% if photo.video %}
-              <video class="album-mp4" {% if forloop.first %}src{% else %}data-src{% endif %}="{% include resolve_image.html src=photo.video %}"{% if photo.src %} poster="{% include resolve_image.html src=photo.src %}"{% endif %} muted loop playsinline{% if forloop.first %} autoplay{% endif %} preload="{% if forloop.first %}metadata{% else %}none{% endif %}" aria-label="{{ photo.caption | default: album.title }}"></video>
-              {% elsif forloop.first %}
-              <img src="{% include resolve_image.html src=photo.src %}" alt="{{ photo.caption | default: album.title }}" loading="lazy" decoding="async">
-              {% else %}
-              <img data-src="{% include resolve_image.html src=photo.src %}" alt="{{ photo.caption | default: album.title }}" loading="lazy" decoding="async">
-              {% endif %}
-              {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
-            </figure>
-            {% endfor %}
-            {% if album.video_id %}
-            <figure class="album-carousel-slide album-carousel-slide--video">
-              <div class="album-video-embed">
-                <iframe src="https://www.youtube.com/embed/{{ album.video_id }}" title="{{ album.title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-              </div>
-            </figure>
-            {% endif %}
-          </div>
-          {% if total_slides > 1 %}
-          <button class="album-carousel-btn album-carousel-prev" aria-label="上一張" onclick="albumCarouselMove(this, -1)">‹</button>
-          <button class="album-carousel-btn album-carousel-next" aria-label="下一張" onclick="albumCarouselMove(this, 1)">›</button>
-          <div class="album-carousel-dots">
-            {% for photo in album.photos %}
-            <span class="album-carousel-dot{% if forloop.first %} active{% endif %}" onclick="albumCarouselGoTo(this, {{ forloop.index0 }})"></span>
-            {% endfor %}
-            {% if album.video_id %}
-            <span class="album-carousel-dot" onclick="albumCarouselGoTo(this, {{ album.photos.size }})"></span>
-            {% endif %}
-          </div>
-          {% endif %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-
-  <div class="archive-category-nav">
-    <a href="{{ site.baseurl }}/business-brand.html">創意設計 →</a>
-    <a href="{{ site.baseurl }}/business-video.html">影片 →</a>
-    <a href="{{ site.baseurl }}/business.html">關於商業整頁 →</a>
-  </div>
-</div>
-
-<script>
-  document.addEventListener('click', function(e){
-    var tag = e.target.closest('[data-filter-key]');
-    if(!tag) return;
-    var group = tag.closest('[data-filter-group]');
-    if(!group) return;
-    var groupName = group.getAttribute('data-filter-group');
-    var key = tag.getAttribute('data-filter-key');
-    group.querySelectorAll('[data-filter-key]').forEach(function(t){ t.classList.remove('active'); });
-    tag.classList.add('active');
-    var target = document.querySelector('[data-filter-target="' + groupName + '"]');
-    if(!target) return;
-    target.querySelectorAll('[data-category]').forEach(function(item){
-      var show = (key === 'all') || (item.getAttribute('data-category') === key);
-      item.style.display = show ? '' : 'none';
-    });
-  });
-
-  /* 照片燈箱：改用全站共用的「全螢幕看照片」（在 _layouts/default.html），跟 business.html 一致 */
-</script>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>商業人像｜頁面已搬移 - En Chiang</title>
+<link rel="canonical" href="{{ site.url }}/im-en/01/">
+<meta http-equiv="refresh" content="0; url={{ site.url }}/im-en/01/">
+</head>
+<body>
+<p>此頁面已搬移，請至新網址：<a href="{{ site.url }}/im-en/01/">{{ site.url }}/im-en/01/</a></p>
+</body>
+</html>

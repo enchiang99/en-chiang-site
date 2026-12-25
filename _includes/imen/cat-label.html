@@ -1,0 +1,1 @@
+{%- assign cl = nil -%}{%- for c in include.cats -%}{%- if c.id and c.id == include.key -%}{%- assign cl = c.label -%}{%- elsif c.label == include.key -%}{%- assign cl = c.label -%}{%- endif -%}{%- endfor -%}{{- cl | default: include.key -}}

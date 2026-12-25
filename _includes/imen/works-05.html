@@ -1,0 +1,17 @@
+{%- assign d = site.data.business["ai-automation"] -%}
+<div class="wk"><section class="demo"><div class="stage sopen green"><ul class="rack">
+{%- for al in d.albums -%}{%- unless al.page == "ip" -%}{%- continue -%}{%- endunless -%}
+{%- assign cv = al.cover | default: al.photos[0].src -%}{%- assign live = true -%}{%- if al.status and al.status != "" -%}{%- assign live = false -%}{%- endif -%}
+<li class="rk">{% if live and al.link %}<a class="rk-a" href="{{ al.link }}" target="_blank" rel="noopener">{% else %}<div class="rk-a">{% endif %}<span class="rk-v" aria-hidden="true"></span><span class="rk-s"><span class="ic">{% if cv %}<img src="{% include resolve_image.html src=cv %}" alt="">{% endif %}</span></span>{% if live and al.link %}</a>{% else %}</div>{% endif %}<div class="rk-m"><h2>{{ al.title }}</h2>{% if live %}<div class="sns">
+{%- for s in al.social_links -%}{%- if s.url and s.url != "" -%}
+{%- case s.platform -%}
+{%- when "youtube" -%}{%- assign nm = "YouTube" -%}{%- capture ic -%}<rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10.3 9.4L15 12L10.3 14.6Z" fill="currentColor" stroke="none"/>{%- endcapture -%}
+{%- when "instagram" -%}{%- assign nm = "Instagram" -%}{%- capture ic -%}<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>{%- endcapture -%}
+{%- when "tiktok" -%}{%- assign nm = "TikTok" -%}{%- capture ic -%}<path d="M14 4v10.2a3.3 3.3 0 1 1-2.6-3.23"/><path d="M14 4c.4 2.2 2 3.7 4 4"/>{%- endcapture -%}
+{%- when "facebook" -%}{%- assign nm = "Facebook" -%}{%- capture ic -%}<path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H9v3h2.5V21"/>{%- endcapture -%}
+{%- else -%}{%- assign nm = "Threads" -%}{%- capture ic -%}<path d="M16.5 11.2c-.5-3-2.4-4.2-4.6-4.2-3 0-4.8 2.3-4.8 5.2s1.8 5.3 5 5.3c2.4 0 4.4-1.4 4.4-3.6 0-2-1.6-3-3.6-3-1.7 0-2.9.9-2.9 2.1 0 1 .8 1.8 2.1 1.8 2.4 0 3.2-2.1 3.2-4.8"/>{%- endcapture -%}
+{%- endcase -%}
+<a class="sn" href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ nm }}（另開新視窗）"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ic }}</svg>{{ nm }}</a>
+{%- endif -%}{%- endfor -%}</div>{% else %}<span class="wipt">{{ al.status }}</span>{% endif %}</div></li>
+{%- endfor -%}
+</ul></div></section></div>

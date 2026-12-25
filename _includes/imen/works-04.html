@@ -1,0 +1,29 @@
+{%- assign d = site.data.business["brand-design"] -%}
+<div class="wk"><section class="demo"><div class="stage scats" data-ref="setDeal">
+{%- for c in d.categories -%}
+<section class="cat"><header class="ch"><span class="cn">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><em class="ctag">{{ c.label }}</em></header>
+{%- for al in d.albums -%}
+{%- assign hit = false -%}{%- if c.id and al.category == c.id -%}{%- assign hit = true -%}{%- endif -%}{%- if al.category == c.label -%}{%- assign hit = true -%}{%- endif -%}
+{%- if hit -%}
+{%- assign hasmore = false -%}{%- for p in al.photos -%}{%- if p.src == nil or p.src == "" -%}{%- if p.video_id and p.video_id != "" -%}{%- assign hasmore = true -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+<div class="br"><h3 class="bn">{{ al.title }}</h3><div class="deal">
+{%- assign i = 0 -%}
+{%- for p in al.photos -%}{%- if p.src and p.src != "" -%}
+{%- assign th = p.thumb | default: p.src -%}{%- capture u -%}{% include resolve_image.html src=th %}{%- endcapture -%}
+{%- if i == 0 and hasmore -%}<button type="button" class="dc al" style="--i:0" aria-expanded="false" aria-label="{{ al.title }}，點一下展開"><img src="{{ u }}" alt=""><span class="al-cue" aria-hidden="true">點開</span></button>
+{%- elsif p.video and p.video != "" -%}<span style="--i:{{ i }}" class="dc tall"><video src="{% include resolve_image.html src=p.video %}" poster="{{ u }}" muted loop playsinline preload="metadata"></video></span>
+{%- elsif p.video_id and p.video_id != "" -%}<a style="--i:{{ i }}" class="dc{% if al.tall %} tall{% endif %} yt yc" href="https://www.youtube.com/watch?v={{ p.video_id }}" target="_blank" rel="noopener" aria-label="{{ al.title }} 影片，在 YouTube 觀看"><img src="{{ u }}" alt=""><span class="yt-p" aria-hidden="true"></span></a>
+{%- else -%}<span style="--i:{{ i }}" class="dc{% if al.tall %} tall{% endif %}"><img src="{{ u }}" alt=""></span>
+{%- endif -%}{%- assign i = i | plus: 1 -%}
+{%- endif -%}{%- endfor -%}
+</div>
+{%- if hasmore -%}<div class="deal more" hidden>{%- assign j = 0 -%}
+{%- for p in al.photos -%}{%- if p.src == nil or p.src == "" -%}{%- if p.video_id and p.video_id != "" -%}
+{%- if p.thumb and p.thumb != "" -%}{%- capture u -%}{% include resolve_image.html src=p.thumb %}{%- endcapture -%}{%- else -%}{%- capture u -%}https://i.ytimg.com/vi/{{ p.video_id }}/hqdefault.jpg{%- endcapture -%}{%- endif -%}
+<a class="dc tall yt yc" style="--i:{{ j }}" href="https://www.youtube.com/watch?v={{ p.video_id }}" target="_blank" rel="noopener" aria-label="{{ al.title }} 影片，在 YouTube 觀看"><img src="{{ u }}" alt=""><span class="yt-p" aria-hidden="true"></span></a>{%- assign j = j | plus: 1 -%}
+{%- endif -%}{%- endif -%}{%- endfor -%}</div>{%- endif -%}
+</div>
+{%- endif -%}{%- endfor -%}
+</section>
+{%- endfor -%}
+</div></section></div>

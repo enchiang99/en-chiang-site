@@ -8,6 +8,7 @@ albums:
   - title: 天嵐里物｜tenland
     category: 營養保健｜Nutrition
     link: null
+    tall: true
     photos:
       - src: /images/tenland-christmas-gift-tree.jpg
         caption: null
@@ -24,47 +25,62 @@ albums:
   - title: 圈圈 Chuan Chuan Studio
     category: sub-1787241879912
     link: null
+    tall: true
     photos:
       - src: https://enchiang.com/images/IMG_9491.png
+        thumb: /im-en/assets/g-chuan-1.jpg
         caption: null
       - src: https://enchiang.com/images/IMG_9490.png
+        thumb: /im-en/assets/g-chuan-2.jpg
         caption: null
   - title: 日日敘 Hihijoyakiniku
     category: sub-1787479289808
     link: null
     photos:
       - src: /images/日日敘 5_4 Seamless Carousel｜01.jpg
+        thumb: /im-en/assets/g-hihi-1.jpg
         caption: null
       - src: /images/日日敘 5_4 Seamless Carousel｜02.jpg
+        thumb: /im-en/assets/g-hihi-2.jpg
         caption: null
       - src: /images/日日敘 5_4 Seamless Carousel｜04.jpg
+        thumb: /im-en/assets/g-hihi-3.jpg
         caption: null
       - src: /images/日日敘 5_4 Seamless Carousel｜05.jpg
+        thumb: /im-en/assets/g-hihi-4.jpg
         caption: null
       - src: ""
         caption: null
         video_id: r8HBFnThEts
+        thumb: /im-en/assets/yt-hihi-waiting.jpg
       - src: ""
         caption: null
         video_id: 6_so2voD5a0
+        thumb: /im-en/assets/yt-hihi-8.jpg
       - src: ""
         caption: null
         video_id: GXRzpClJhr8
+        thumb: /im-en/assets/yt-hihi-2.jpg
       - src: ""
         caption: null
         video_id: f8ZNPtYJLtE
+        thumb: /im-en/assets/yt-hihi-4.jpg
       - src: ""
         caption: null
         video_id: kQYeH2bgLW8
+        thumb: /im-en/assets/yt-hihi-5.jpg
   - title: 阿米秀廚房｜Imissyoukitchen
     category: sub-1787479289808
     link: null
     photos:
       - src: /images/四款招牌 一起上街.jpg
+        thumb: /im-en/assets/g-ami-1.jpg
         caption: null
         video_id: Uqos1bFvwcs
       - src: /images/93-四-94-五-.png
+        thumb: /im-en/assets/g-ami-3.jpg
         caption: null
       - src: /images/1.jpg
+        thumb: /im-en/assets/g-ami-2.jpg
         caption: null
         video_id: ZDxAEE0utO4

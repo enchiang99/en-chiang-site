@@ -1,0 +1,15 @@
+{%- assign d = site.data.business.video -%}{%- assign prev = "" -%}
+<section class="works" aria-label="影片作品"><div class="stage" data-ref="setBubbles">
+{%- for v in d.videos -%}
+{%- assign parts = v.caption | split: " · " -%}{%- assign brand = parts[0] | strip -%}{%- assign key = brand | replace: "｜", "|" | remove: " " -%}
+{%- if key != prev -%}
+{%- unless forloop.first -%}</nav></div></div>{%- endunless -%}
+{%- capture tag -%}{% include imen/cat-label.html cats=d.categories key=v.category %}{%- endcapture -%}
+{%- assign cid = v.category -%}{%- for c in d.categories -%}{%- if c.label == v.category and c.id -%}{%- assign cid = c.id -%}{%- endif -%}{%- endfor -%}
+{%- if v.cover and v.cover != "" -%}{%- capture cv -%}{% include resolve_image.html src=v.cover %}{%- endcapture -%}{%- else -%}{%- capture cv -%}https://i.ytimg.com/vi/{{ v.youtube_id }}/hqdefault.jpg{%- endcapture -%}{%- endif -%}
+<div class="sl" data-cat="{{ cid }}"><div class="vl"><span class="rec"><span class="disc" aria-hidden="true"></span><span class="lab"><img src="{{ cv }}" alt=""></span><span class="sp" aria-hidden="true"></span></span></div><div class="cap"><em class="ctag">{{ tag }}</em><span>{{ brand }}</span><nav class="trk" aria-label="{{ brand }} 影片">
+{%- assign prev = key -%}{%- endif -%}
+<a class="chip" href="https://www.youtube.com/watch?v={{ v.youtube_id }}" aria-label="02-{{ forloop.index }} {{ brand }}，在 YouTube 觀看">02-{{ forloop.index }}</a>
+{%- if forloop.last -%}</nav></div></div>{%- endif -%}
+{%- endfor -%}
+</div></section>

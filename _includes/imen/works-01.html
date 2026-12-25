@@ -1,0 +1,36 @@
+{%- assign d = site.data.business.brand -%}
+<section class="works" aria-label="影像作品"><div class="film"><ul class="reel">
+{%- for pass in (1..2) -%}{%- for al in d.albums -%}
+{%- assign t = al.title | replace: "｜", "|" | split: "|" -%}{%- assign zh = t[0] | strip -%}{%- assign en = t[1] | strip -%}
+{%- assign cv = al.cover | default: al.photos[0].src -%}
+{%- capture tag -%}{% include imen/cat-label.html cats=d.categories key=al.category %}{%- endcapture -%}
+<li{% if pass == 2 %} aria-hidden="true"{% endif %}>{% if pass == 1 %}<button type="button" class="fr" data-al="{{ forloop.index0 }}" aria-label="{{ zh }}，看整本相簿">{% else %}<span class="fr">{% endif %}<span class="fimg"><img src="{% include resolve_image.html src=cv %}" alt="{% if pass == 1 %}{{ zh }}{% endif %}" loading="lazy"></span><span class="cap"><b>01-{{ forloop.index }}</b><span>{{ zh }}</span><i>{{ en }}</i><em class="tag">{{ tag }}</em></span>{% if pass == 1 %}</button>{% else %}</span>{% endif %}</li>
+{%- endfor -%}{%- endfor -%}
+</ul></div></section>
+<script type="application/json" id="alb-data">[{% for al in d.albums %}{{ al.photos | map: "src" | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<div class="alb-lb" role="dialog" aria-label="相簿" hidden><button type="button" class="x" aria-label="關閉">×</button><button type="button" class="pv" aria-label="上一張">‹</button><img alt=""><button type="button" class="nx" aria-label="下一張">›</button><span class="ct" aria-hidden="true"></span></div>
+<style>
+button.fr{border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.alb-lb{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(6,20,16,.94)}
+.alb-lb[hidden]{display:none}
+.alb-lb img{max-width:88vw;max-height:84vh;object-fit:contain}
+.alb-lb button{position:absolute;min-width:48px;min-height:48px;border:0;background:none;color:#F4F8FF;font-size:32px;cursor:pointer}
+.alb-lb .x{top:14px;right:16px}.alb-lb .pv{left:10px;top:50%;margin-top:-24px}.alb-lb .nx{right:10px;top:50%;margin-top:-24px}
+.alb-lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-family:Outfit,sans-serif;font-size:14px;letter-spacing:.2em;color:#BFD6CB}
+</style>
+<script>
+(function(){
+  var data=[];try{data=JSON.parse(document.getElementById('alb-data').textContent);}catch(e){}
+  var lb=document.querySelector('.alb-lb'),im=lb.querySelector('img'),ct=lb.querySelector('.ct'),list=[],at=0,from=null;
+  function show(){im.src=list[at];ct.textContent=(at+1)+' / '+list.length;}
+  function close(){lb.hidden=true;if(from)from.focus();}
+  document.querySelectorAll('button.fr[data-al]').forEach(function(b){b.addEventListener('click',function(){
+    list=(data[+b.getAttribute('data-al')]||[]).filter(function(s){return s;});if(!list.length)return;
+    at=0;from=b;show();lb.hidden=false;lb.querySelector('.x').focus();});});
+  function go(n){at=(at+n+list.length)%list.length;show();}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('.x'))close();else if(e.target.closest('.pv'))go(-1);else if(e.target.closest('.nx'))go(1);});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null;});
+})();
+</script>
