@@ -63,7 +63,7 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
 {% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" | reverse %}
 <section class="gf p{{ nos[i] }}{% if forloop.first %} on{% endif %}" id="s{{ nos[i] }}" tabindex="0" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
 <span class="no" aria-hidden="true">{{ nos[i] }}</span><h2>{{ zh[i] }}</h2><div class="en">{{ ens[i] }}</div>
-{% if arts.size > 0 %}<ul>{% for a in arts %}<li><a href="{{ a.url | relative_url }}"><b>{{ a.title }}</b><i>{{ a.date_label }}</i><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 56 }}</span></a></li>{% endfor %}</ul>{% else %}<p class="empty">文章準備中</p>{% endif %}
+{% if arts.size > 0 %}<ul>{% for a in arts %}{% assign stub = site.pages | where: "doc_path", a.relative_path | first %}<li><a href="{% if stub %}{{ stub.url }}{% else %}{{ a.url | relative_url }}{% endif %}"><b>{{ a.title }}</b><i>{{ a.date_label }}</i><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 56 }}</span></a></li>{% endfor %}</ul>{% else %}<p class="empty">文章準備中</p>{% endif %}
 </section>
 {% endfor %}
 </div></div>

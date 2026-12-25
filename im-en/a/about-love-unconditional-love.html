@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /im-en/a/about-love-unconditional-love/
+doc_path: "_about_love/2026-07-01-unconditional-love.md"
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+{% assign doc = site.documents | where: "relative_path", page.doc_path | first %}
+<title>{{ doc.title }}｜I'm EN</title>
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&amp;family=Noto+Serif+TC:wght@700&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+{% include imen-article.html doc=doc %}
+</body>
+</html>
