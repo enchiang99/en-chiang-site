@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6NLCEX26ZX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6NLCEX26ZX');
+</script>
+{% seo title=false %}
+<title>{% if page.title %}{{ page.title }}｜{% endif %}{{ site.title }}</title>
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300&amp;family=Noto+Serif+TC:wght@700&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+{% include imen-article.html doc=page body=content %}
+</body>
+</html>

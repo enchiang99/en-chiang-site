@@ -8,7 +8,7 @@
 <h1>{{ d.title }}</h1>
 <div class="ia-dt">{{ d.date_label | default: d.date | date: "%Y.%m" }}</div>
 {% if d.cover_image %}<img class="ia-cover" src="{% include resolve_image.html src=d.cover_image %}" alt="{{ d.title }}">{% endif %}
-<div class="ia-body">{{ d.content }}</div>
+<div class="ia-body">{% if include.body %}{{ include.body }}{% else %}{{ d.content }}{% endif %}</div>
 {% if d.video_id %}<a class="ia-video" href="https://www.youtube.com/watch?v={{ d.video_id }}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/{{ d.video_id }}/hqdefault.jpg" alt=""><span aria-hidden="true"></span></a>{% endif %}
 </article>
 {% assign shown = d.albums | where_exp: "a", "a.hidden != true" %}

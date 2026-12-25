@@ -1,5 +1,6 @@
 ---
 layout: null
+title: "Detail EN｜I'm EN"
 permalink: /im-en/detail/
 ---
 <!doctype html>
@@ -7,7 +8,7 @@ permalink: /im-en/detail/
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+{% seo title=false %}
 <title>ACTION III Detail EN｜I'm EN</title>
 <link rel="icon" href="/favicon.ico">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NLCEX26ZX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6NLCEX26ZX');</script>
@@ -54,7 +55,7 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
 </head>
 <body>
 <div class="pg">
-<section class="hero"><a class="back" href="/im-en/">← I'M EN</a><span class="act">ACTION III</span><h1 class="t">Detail EN</h1></section>
+<section class="hero"><a class="back" href="/">← I'M EN</a><span class="act">ACTION III</span><h1 class="t">Detail EN</h1></section>
 <div class="wrap"><div class="tri" id="tri">
 {% assign cols = "about_en,about_love,about_daily" | split: "," %}
 {% assign nos = "06,07,08" | split: "," %}
@@ -63,7 +64,7 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
 {% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" | reverse %}
 <section class="gf p{{ nos[i] }}{% if forloop.first %} on{% endif %}" id="s{{ nos[i] }}" tabindex="0" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
 <span class="no" aria-hidden="true">{{ nos[i] }}</span><h2>{{ zh[i] }}</h2><div class="en">{{ ens[i] }}</div>
-{% if arts.size > 0 %}<ul>{% for a in arts %}{% assign stub = site.pages | where: "doc_path", a.relative_path | first %}<li><a href="{% if stub %}{{ stub.url }}{% else %}{{ a.url | relative_url }}{% endif %}"><b>{{ a.title }}</b><i>{{ a.date_label }}</i><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 56 }}</span></a></li>{% endfor %}</ul>{% else %}<p class="empty">文章準備中</p>{% endif %}
+{% if arts.size > 0 %}<ul>{% for a in arts %}<li><a href="{{ a.url | relative_url }}"><b>{{ a.title }}</b><i>{{ a.date_label }}</i><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 56 }}</span></a></li>{% endfor %}</ul>{% else %}<p class="empty">文章準備中</p>{% endif %}
 </section>
 {% endfor %}
 </div></div>

@@ -31,19 +31,19 @@ defaults:
       path: ""
       type: about_en
     values:
-      layout: article
+      layout: imen-article
       menu_group: about-en
   - scope:
       path: ""
       type: about_daily
     values:
-      layout: article
+      layout: imen-article
       menu_group: about-daily
   - scope:
       path: ""
       type: about_love
     values:
-      layout: article
+      layout: imen-article
       menu_group: journal
 
 plugins:
