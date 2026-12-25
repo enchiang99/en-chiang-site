@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>02. 流動記憶 - 影片 Video｜I'm EN</title>
+<link rel="icon" href="/favicon.ico">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6NLCEX26ZX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6NLCEX26ZX');</script>
+<script>(function(){function z(){var w=window.innerWidth;document.documentElement.style.zoom=(w>=700&&w<1440)?w/1440:1;}z();window.addEventListener('resize',z);})();</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@200;300;500&amp;family=Noto+Serif+TC:wght@700&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.pg{width:1440px;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-serif}
+.hero{position:relative;height:560px;padding:0 64px 64px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-sizing:border-box}
+.hero::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;pointer-events:none}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(180deg,rgba(15,51,41,0),#0F3329);z-index:1}
+.hero>*{position:relative;z-index:2}
+.back{position:absolute;top:28px;left:64px;min-height:44px;display:flex;align-items:center;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.2em;font-size:14px;color:#F4F8FF;text-decoration:none}
+.act{font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.14em;font-size:20px}
+.no{font-family:Anton,sans-serif;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:2px #F4F8FF;margin-top:10px}
+.t{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-weight:700;font-size:64px;text-shadow:0 2px 16px rgba(10,20,40,.3)}
+.en{font-size:22px;margin-top:8px}
+.cap{display:flex;align-items:baseline;gap:12px;margin-top:14px;color:#F4F8FF}
+.cap b{font-family:Anton,sans-serif;font-weight:400;font-size:24px;color:transparent;-webkit-text-stroke:1px #9DB8FF}
+.cap span{font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px}
+.cap i{font-style:normal;font-size:14px;color:#BFD6CB}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.works{padding:10px 64px 100px}
+.stage{position:relative;height:520px}
+.sl{position:absolute;left:0;top:0;width:240px;height:240px;will-change:transform}
+.vl{position:absolute;inset:0;border-radius:50%;display:block;text-decoration:none}
+.rec{position:absolute;inset:0;border-radius:50%}
+.disc{position:absolute;inset:0;border-radius:50%;opacity:0;background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.06) 30.5% 31%,transparent 31.5%),conic-gradient(from 30deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.16) 12%,rgba(255,255,255,0) 17% 55%,rgba(255,255,255,.12) 60%,rgba(255,255,255,0) 65%),repeating-radial-gradient(circle,#141816 0 1px,#1D2320 1px 2.5px);box-shadow:0 18px 34px -14px rgba(0,0,0,.7);transition:opacity .6s}
+.lab{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block;box-shadow:0 16px 30px -14px rgba(0,0,0,.6);transition:transform .9s cubic-bezier(.2,.75,.2,1),opacity .5s}
+.hole{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#0F3329;box-shadow:0 0 0 2px rgba(244,248,255,.5);opacity:0;transition:opacity .5s .4s}
+.sl .cap{position:absolute;left:-40px;right:-40px;top:258px;margin:0;flex-direction:column;align-items:center;gap:6px;text-align:center;opacity:0;transition:opacity .5s .5s}
+.sl .cap span{font-size:19px}
+.ctag{font-style:normal;font-size:13px;letter-spacing:.06em;color:#0F3329;background:#BFE6D3;border-radius:999px;padding:4px 12px}
+.trk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px 0 12px;border:1px solid rgba(157,184,255,.6);border-radius:999px;font-family:Anton,sans-serif;font-size:15px;letter-spacing:.04em;color:#E3F4EC;text-decoration:none;transition:background .25s,color .25s}
+.chip::before{content:"";border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.chip:hover,.chip:focus-visible{background:#9DB8FF;color:#0F3329;outline:none}
+.play{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(15,51,41,.45) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 7l9 5-9 5z' fill='white'/></svg>") center/24px no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.6);opacity:0;transition:opacity .3s}
+.stage.vinyl .sl{transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.stage.vinyl .disc{opacity:1}
+.stage.vinyl .lab{transform:scale(.58);box-shadow:none}
+.stage.vinyl .hole,.stage.vinyl .cap{opacity:1}
+.stage.vinyl .sl:hover .rec,.stage.vinyl .vl:focus-visible .rec{animation:spin 2.4s linear infinite}
+.stage.vinyl .vl:hover .play,.stage.vinyl .vl:focus-visible .play{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vl:focus-visible{outline:3px solid #FF9EBB;outline-offset:6px;border-radius:50%}
+.sp{position:absolute;inset:0;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 6%,rgba(255,255,255,0) 14%),conic-gradient(from 200deg,rgba(255,158,187,.55),rgba(157,184,255,.5),rgba(127,224,176,.5),rgba(255,227,120,.45),rgba(255,158,187,.55));-webkit-mask:radial-gradient(circle,transparent 0 58%,#000 74%);mask:radial-gradient(circle,transparent 0 58%,#000 74%);box-shadow:inset 0 0 16px rgba(255,255,255,.35)}
+.stage.soap .sp{opacity:1}
+.stage.soap .lab{opacity:.4;transform:scale(.82);box-shadow:none}
+.stage.soap .sl.pop .sp{animation:pop .5s ease-out forwards}
+.stage.soap .sl.pop .lab{opacity:1;transform:scale(1)}
+@keyframes pop{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.vnote{margin:0 0 18px;font-size:14px;color:#9FB3AA}
+@media (prefers-reduced-motion:reduce){.stage.vinyl .sl:hover .rec{animation:none}}
+
+</style>
+
+<style>body{background:#0F3329}.pg{margin:0 auto}
+@media (max-width:699px){
+.pg{width:100%!important}
+.hero{min-height:0!important;height:auto!important;padding:96px 20px 40px!important}
+.back{left:20px!important}
+.no{font-size:88px!important}
+.t{font-size:40px!important}
+.en{font-size:17px!important}
+.act{font-size:15px!important}
+.intro{font-size:15px!important}
+.works,.wk{padding-left:0!important;padding-right:0!important}
+.wk .lead,.dh{margin-left:20px!important;margin-right:20px!important}
+.dh{flex-wrap:wrap}
+.stage{margin:0 12px!important}
+/* 01 */
+.fr{width:260px!important;height:190px!important}
+.reel .cap{font-size:13px}
+/* 03 05 */
+.sopen{padding:40px 16px 0!important}
+.rack{flex-wrap:wrap!important;gap:40px!important;justify-content:center}
+.rk,.sopen.green .rk{width:300px!important}
+.rk-a,.sopen.green .rk-a{width:260px!important;height:260px!important}
+.rk-v,.sopen.green .rk-v{width:244px!important;height:244px!important;transform:translateX(44px)!important}
+.rk-m{margin:28px 0 32px!important}
+/* 04 */
+.scats{padding:32px 16px 8px!important}
+.deal{gap:12px!important}
+.dc{width:calc(50% - 6px)!important;height:auto!important;aspect-ratio:4/5}
+.dc.tall{aspect-ratio:9/16}
+.cn{font-size:30px!important}
+}@media (max-width:699px){.sl{width:150px!important;height:150px!important}.sl .cap{top:164px!important;left:-20px!important;right:-20px!important}.sl .cap span{font-size:15px!important}.chip{min-height:34px;padding:0 10px}}</style>
+</head>
+<body>
+
+<div class="pg"><section class="hero" style="background:radial-gradient(ellipse 70% 55% at 15% 0%,#9CD4FF 0,rgba(156,212,255,0) 65%),radial-gradient(circle at 88% 92%,#FF9EBB 0,rgba(255,158,187,0) 45%),linear-gradient(160deg,#16307E 0%,#0B1F5C 100%)"><a class="back" href="/im-en/">← I'M EN</a><span class="act">ACTION I　實像攝影 x 影片剪輯</span><span class="no" aria-hidden="true">02</span><h1 class="t">流動記憶</h1><span class="en">影片 Video</span></section><section class="works" aria-label="影片作品"><div class="stage" data-ref="setBubbles"><div class="sl" data-cat="restaurant"><div class="vl"><span class="rec"><span class="disc" aria-hidden="true"></span><span class="lab"><img src="/im-en/assets/p-yakiniku.jpg" alt=""></span><span class="sp" aria-hidden="true"></span></span></div><div class="cap"><em class="ctag">餐廳｜Restaurant</em><span>燒肉天皇 ｜ tennoyakiniku</span><nav class="trk" aria-label="燒肉天皇 ｜ tennoyakiniku 影片"><a class="chip" href="https://www.youtube.com/watch?v=m_wVqrJGq1M" aria-label="02-1 燒肉天皇 ｜ tennoyakiniku，在 YouTube 觀看">02-1</a><a class="chip" href="https://www.youtube.com/watch?v=KFhMifh_CnI" aria-label="02-2 燒肉天皇 ｜ tennoyakiniku，在 YouTube 觀看">02-2</a><a class="chip" href="https://www.youtube.com/watch?v=BgyIOYi1tM8" aria-label="02-3 燒肉天皇 ｜ tennoyakiniku，在 YouTube 觀看">02-3</a><a class="chip" href="https://www.youtube.com/watch?v=N0RnrgDakpk" aria-label="02-4 燒肉天皇 ｜ tennoyakiniku，在 YouTube 觀看">02-4</a></nav></div></div><div class="sl" data-cat="clinic"><div class="vl"><span class="rec"><span class="disc" aria-hidden="true"></span><span class="lab"><img src="/im-en/assets/p-clinic.jpg" alt=""></span><span class="sp" aria-hidden="true"></span></span></div><div class="cap"><em class="ctag">醫療｜Clinic</em><span>昕澄診所 Omni Clinic</span><nav class="trk" aria-label="昕澄診所 Omni Clinic 影片"><a class="chip" href="https://www.youtube.com/watch?v=AOEGVhJfdY8" aria-label="02-5 昕澄診所 Omni Clinic，在 YouTube 觀看">02-5</a><a class="chip" href="https://www.youtube.com/watch?v=F0DuDXXKgDs" aria-label="02-6 昕澄診所 Omni Clinic，在 YouTube 觀看">02-6</a></nav></div></div><div class="sl" data-cat="clinic"><div class="vl"><span class="rec"><span class="disc" aria-hidden="true"></span><span class="lab"><img src="/im-en/assets/v-mucheng.jpg" alt=""></span><span class="sp" aria-hidden="true"></span></span></div><div class="cap"><em class="ctag">醫療｜Clinic</em><span>沐澄診所 LITHE CLINIC</span><nav class="trk" aria-label="沐澄診所 LITHE CLINIC 影片"><a class="chip" href="https://www.youtube.com/watch?v=unUTtDJ-7OM" aria-label="02-7 沐澄診所 LITHE CLINIC，在 YouTube 觀看">02-7</a><a class="chip" href="https://www.youtube.com/watch?v=NJBfao-XAoY" aria-label="02-8 沐澄診所 LITHE CLINIC，在 YouTube 觀看">02-8</a><a class="chip" href="https://www.youtube.com/watch?v=U30UE8s1I18" aria-label="02-9 沐澄診所 LITHE CLINIC，在 YouTube 觀看">02-9</a></nav></div></div><div class="sl" data-cat="cci"><div class="vl"><span class="rec"><span class="disc" aria-hidden="true"></span><span class="lab"><img src="/im-en/assets/v-nvb.jpg" alt=""></span><span class="sp" aria-hidden="true"></span></span></div><div class="cap"><em class="ctag">文創｜CCI</em><span>NVB</span><nav class="trk" aria-label="NVB 影片"><a class="chip" href="https://www.youtube.com/watch?v=VGE-mDsUXVk" aria-label="02-10 NVB，在 YouTube 觀看">02-10</a></nav></div></div></div></section></div>
+
+<script>
+class DCLogic{constructor(){this.props={};this.state={};}}
+
+class Component extends DCLogic {
+  componentWillUnmount() { if (this._off) this._off(); }
+  renderVals() {
+    return {
+      setBubbles: (stage) => {
+        if (!stage || this._b) return;
+        this._b = true;
+        const els = [...stage.querySelectorAll('.sl')];
+        const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const D = (stage.querySelector(".sl")||{}).offsetWidth || 240, S = 0.8, R = D * S / 2;
+        let raf = 0;
+        const grid = () => {
+          const w = stage.clientWidth, cols = Math.max(1, Math.min(els.length, Math.floor((w + 24) / (D + 24)))), gap = cols > 1 ? (w - cols * D) / (cols - 1) : 0, rowH = D + 240;
+          els.forEach((el, i) => { el.style.transform = `translate3d(${(i % cols) * (D + gap)}px, ${40 + Math.floor(i / cols) * rowH}px, 0) scale(1)`; });
+          const rows = Math.ceil(els.length / cols); stage.style.height = Math.max(520, 40 + rows * rowH) + 'px';
+        };
+        const run = () => {
+          cancelAnimationFrame(raf);
+          stage.classList.remove('vinyl');
+          els.forEach(e => e.classList.remove('pop'));
+          if (still) { stage.classList.add('vinyl'); grid(); return; }
+          stage.classList.add('soap');
+          const w = stage.clientWidth, h = stage.clientHeight, POP = 2.3, END = 3.0;
+          const b = els.map((el, i) => ({ el, x: w * (i + .5) / els.length + (Math.random() - .5) * 160, y: h + R + i * 40,
+            vx: (Math.random() - .5) * 60, vy: -(120 + Math.random() * 60), ph: Math.random() * 6 }));
+          let last = 0, t0 = 0;
+          const step = (now) => {
+            if (!t0) t0 = now;
+            const t = (now - t0) / 1000, dt = last ? Math.min(.033, (now - last) / 1000) : .016; last = now;
+            for (const p of b) {
+              p.vx += Math.sin(t * 2 + p.ph) * 30 * dt;
+              p.vy += (h * .5 - p.y) * 1.2 * dt; p.vy *= (1 - dt * 1.1);
+              p.x += p.vx * dt; p.y += p.vy * dt;
+              if (p.x < R || p.x > w - R) { p.x = Math.max(R, Math.min(w - R, p.x)); p.vx *= -1; }
+            }
+            for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) {
+              const p = b[i], q = b[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+              if (d < 2 * R) {
+                const nx = dx / d, ny = dy / d, ov = (2 * R - d) / 2;
+                p.x -= nx * ov; p.y -= ny * ov; q.x += nx * ov; q.y += ny * ov;
+                const rv = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+                if (rv < 0) { p.vx += rv * nx; p.vy += rv * ny; q.vx -= rv * nx; q.vy -= rv * ny; }
+              }
+            }
+            b.forEach((p, i) => {
+              if (t > POP + i * .15) p.el.classList.add('pop');
+              const k = 1 + Math.sin(t * 4 + p.ph) * .035;
+              p.el.style.transform = `translate3d(${p.x - D / 2}px, ${p.y - D / 2}px, 0) scale(${S * k}, ${S * (2 - k)})`;
+            });
+            if (t < END) raf = requestAnimationFrame(step);
+            else { stage.classList.remove('soap'); stage.classList.add('vinyl'); requestAnimationFrame(grid); }
+          };
+          raf = requestAnimationFrame(step);
+        };
+        run();
+        const io = new IntersectionObserver((en) => { const e = en[en.length - 1]; if (e.isIntersecting && this._seen) run(); if (e.isIntersecting) this._seen = true; }, { threshold: .4 });
+        io.observe(stage);
+        const ro = new ResizeObserver(() => { if (stage.classList.contains('vinyl')) grid(); });
+        ro.observe(stage);
+        const p = this._off; this._off = () => { if (p) p(); io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+      }
+    };
+  }
+}
+
+(function(){var c=new Component();var v=c.renderVals();document.querySelectorAll('[data-ref]').forEach(function(el){var f=v[el.getAttribute('data-ref')];if(typeof f==='function')f(el);});})();
+</script>
+</body>
+</html>
