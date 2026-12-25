@@ -1,5 +1,5 @@
-title: "En Chiang｜台中人像寫真・樂團演出紀錄・寵物到府攝影"
-description: "En Chiang，台中攝影師。拍攝台中人像寫真、樂團演出紀錄、寵物到府攝影。不擺拍、不制式，把故事拍成想珍藏的樣子。"
+title: "En Chiang｜台中攝影師・餐飲品牌影像與官網"
+description: "台中攝影師 En Chiang（I'm EN）。人像寫真、品牌影片、餐飲品牌形象官網、創意設計與個人 IP 打造，作品包含日日敘、炎香樓、阿米秀廚房、天嵐里物。"
 url: "https://enchiang.com"
 # 2026-09-14：這是「正式版」設定——這份檔案是要覆蓋進 en-chiang-site（V1、已經綁 enchiang.com
 # 這個正式網域）這個 repo 用的，所以 baseurl 改回空字串。
@@ -8,7 +8,7 @@ url: "https://enchiang.com"
 baseurl: ""
 lang: zh-Hant
 # 分享到 FB／LINE／IG 時顯示的預設縮圖，跟原網站一致
-image: /images/hero.jpeg
+image: /images/og-im-en.jpg
 twitter:
   card: summary_large_image
 

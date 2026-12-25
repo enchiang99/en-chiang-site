@@ -1,44 +1,17 @@
 ---
-layout: default
-title: 關於 EN
+layout: null
 permalink: /portrait/
-description: "En Chiang，台中攝影師。人像寫真、自然人像作品總覽，相簿陸續整理上架中。"
+sitemap: false
 ---
-{% assign s = site.data.site %}
-{% assign intro = s.about_daily.services[0] %}
-{% assign articles = site.about_en | sort: 'date' | reverse %}
-
-<div class="business-inner">
-  <a class="article-back" href="{{ site.baseurl }}/">← 回到首頁</a>
-  <div class="section-head" style="text-align:left; padding-top:0; margin-bottom:10px;">
-    <div class="label">About EN</div>
-    <h1>{{ intro.title | default: "關於 EN" }}</h1>
-    {% if intro.tagline %}<p style="font-family:'Noto Serif TC',serif; font-style:italic; color:var(--ink-soft); margin-top:8px;">{{ intro.tagline }}</p>{% endif %}
-    {% if intro.desc_text %}
-    <div class="desc" style="margin-top:14px; max-width:560px;">
-      {% assign lines = intro.desc_text | split: "\n" %}
-      {% for line in lines %}{% assign trimmed = line | strip %}{% if trimmed != "" %}<div>{{ trimmed }}</div>{% endif %}{% endfor %}
-    </div>
-    {% endif %}
-  </div>
-
-  {% if articles.size > 0 %}
-  <h2 class="sr-only">作品列表</h2>
-  <div class="article-list">
-    {% for a in articles %}
-    <div class="article-list-item">
-      <a href="{{ a.url | relative_url }}"><h3>{{ a.title }}</h3></a>
-      <div class="article-list-date">{{ a.date_label | default: a.date }}</div>
-    </div>
-    {% endfor %}
-  </div>
-  {% else %}
-  <p class="archive-empty">相簿陸續整理上架中。</p>
-  {% endif %}
-
-  <div class="archive-category-nav">
-    <a href="{{ site.baseurl }}/band.html">關於日常 →</a>
-    <a href="{{ site.baseurl }}/pet.html">關於愛 →</a>
-    <a href="{{ site.baseurl }}/archive.html">所有文章 →</a>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>關於 EN｜頁面已搬移 - En Chiang</title>
+<link rel="canonical" href="{{ site.url }}/im-en/detail/">
+<meta http-equiv="refresh" content="0; url={{ site.url }}/im-en/detail/#06">
+</head>
+<body>
+<p>此頁面已搬移，請至新網址：<a href="{{ site.url }}/im-en/detail/#06">{{ site.url }}/im-en/detail/#06</a></p>
+</body>
+</html>
