@@ -1,0 +1,81 @@
+---
+layout: null
+permalink: /im-en/detail/
+---
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ACTION III Detail EN｜I'm EN</title>
+<link rel="icon" href="/favicon.ico">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6NLCEX26ZX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6NLCEX26ZX');</script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Outfit:wght@200;300;500&amp;family=Noto+Serif+TC:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-serif}
+.pg{max-width:1440px;margin:0 auto}
+.hero{position:relative;padding:120px 64px 56px;background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,236,200,.16) 0,rgba(255,236,200,0) 70%),linear-gradient(180deg,#2E5A4C 0%,#1F4A3D 100%)}
+.back{position:absolute;top:28px;left:64px;min-height:44px;display:flex;align-items:center;font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.2em;font-size:14px;color:#F4F8FF;text-decoration:none}
+.act{font-family:Outfit,sans-serif;font-weight:300;letter-spacing:.14em;font-size:20px;color:#E3F4EC}
+.t{margin:10px 0 0;font-family:"Noto Serif TC",serif;font-weight:700;font-size:64px}
+.wrap{padding:0 64px 96px;background:linear-gradient(180deg,#1F4A3D 0%,#0F3329 100%)}
+.tri{display:flex;min-height:560px;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.gf{flex:1;position:relative;padding:40px 36px;box-sizing:border-box;color:#14306E;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.2,.75,.2,1)}
+.gf.on{flex:2.6;cursor:default}
+.gf:focus-visible{outline:3px solid #FFB3C9;outline-offset:-3px}
+.p06{background:linear-gradient(160deg,#C9D8FF,#9DB8FF)}
+.p07{background:linear-gradient(160deg,#FFE3EC,#FFB3C9)}
+.p08{background:linear-gradient(160deg,#DDF7EC,#9FE3C8)}
+.no{font-family:Anton,sans-serif;font-size:90px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #14306E}
+.gf h2{margin:12px 0 4px;font-family:"Noto Serif TC",serif;font-size:34px}
+.en{font-family:Outfit,sans-serif;letter-spacing:.2em;font-size:14px}
+.gf ul{list-style:none;margin:30px 0 0;padding:0;opacity:0;visibility:hidden;transition:opacity .4s .2s}
+.gf.on ul{opacity:1;visibility:visible}
+.gf li{border-top:1px solid rgba(20,48,110,.2)}
+.gf li a{display:block;padding:16px 0;color:inherit;text-decoration:none}
+.gf li b{font-weight:700;font-size:21px}
+.gf li i{float:right;font-style:normal;font-family:Outfit,sans-serif;font-size:13px;opacity:.7;margin-top:6px}
+.gf li span{display:block;margin-top:6px;font-size:16px;line-height:1.8;opacity:.85}
+.gf li a:hover b,.gf li a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.empty{margin-top:30px;font-size:15px;opacity:.7}
+@media (max-width:699px){
+.hero{padding:96px 20px 32px}.back{left:20px}.t{font-size:40px}.act{font-size:15px}
+.wrap{padding:0 12px 64px}
+.tri{flex-direction:column;min-height:0}
+.gf{flex:none!important;padding:26px 22px}
+.no{font-size:60px}.gf h2{font-size:26px}
+.gf ul{display:none;margin-top:18px}
+.gf.on ul{display:block}
+.gf li b{font-size:18px}.gf li span{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.gf,.gf ul{transition:none}}
+</style>
+</head>
+<body>
+<div class="pg">
+<section class="hero"><a class="back" href="/im-en/">← I'M EN</a><span class="act">ACTION III</span><h1 class="t">Detail EN</h1></section>
+<div class="wrap"><div class="tri" id="tri">
+{% assign cols = "about_en,about_love,about_daily" | split: "," %}
+{% assign nos = "06,07,08" | split: "," %}
+{% assign zh = "關於 EN,關於愛,關於生活" | split: "," %}
+{% assign ens = "ABOUT EN,ABOUT LOVE,ABOUT LIFE" | split: "," %}
+{% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" | reverse %}
+<section class="gf p{{ nos[i] }}{% if forloop.first %} on{% endif %}" id="s{{ nos[i] }}" tabindex="0" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+<span class="no" aria-hidden="true">{{ nos[i] }}</span><h2>{{ zh[i] }}</h2><div class="en">{{ ens[i] }}</div>
+{% if arts.size > 0 %}<ul>{% for a in arts %}<li><a href="{{ a.url | relative_url }}"><b>{{ a.title }}</b><i>{{ a.date_label }}</i><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 56 }}</span></a></li>{% endfor %}</ul>{% else %}<p class="empty">文章準備中</p>{% endif %}
+</section>
+{% endfor %}
+</div></div>
+</div>
+<script>
+(function(){
+  var tri=document.getElementById('tri'), ps=[].slice.call(tri.querySelectorAll('.gf'));
+  function open(p){ps.forEach(function(x){var on=x===p;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on?'true':'false');});}
+  tri.addEventListener('click',function(e){var p=e.target.closest('.gf');if(p&&!p.classList.contains('on')&&!e.target.closest('a')){e.preventDefault();open(p);}});
+  tri.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('gf')){e.preventDefault();open(e.target);}});
+  var h=location.hash.replace('#','');var t=document.getElementById('s'+h);if(t)open(t);
+})();
+</script>
+</body>
+</html>
