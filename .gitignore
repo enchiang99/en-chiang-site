@@ -1,0 +1,6 @@
+# Claude 規則檔不放公開網站專案（這個 repo 是公開的，放了任何人都看得到）
+# 規則請放 claude.ai 專案或私有 repo
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.claude/

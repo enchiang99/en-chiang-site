@@ -58,3 +58,8 @@ exclude:
   - .github
   - scripts
   - CHANGELOG-2026-09-12.md
+  # Claude 規則檔：就算誤傳也不發布到網站上
+  - CLAUDE.md
+  - CLAUDE.local.md
+  - AGENTS.md
+  - .claude
