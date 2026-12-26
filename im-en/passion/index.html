@@ -70,7 +70,7 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
 <div class="wall">
 {% assign rs = "-3,2,-1.5,2.5,-2,1.5" | split: "," %}
 {% for sh in d.shows %}{% assign m0 = sh.media[0] %}{% assign r = forloop.index0 | modulo: 6 %}
-{% assign lg = false %}{% if sh.note and sh.note.size > 90 %}{% assign lg = true %}{% endif %}<div class="tk{% if sh.media.size > 1 %} many{% endif %}" style="--r:{{ rs[r] }}deg"><span class="pp"><span class="front"><button type="button" class="v" data-i="{{ forloop.index0 }}" aria-label="{{ sh.artist }} {{ sh.title }}，打開照片與影片">{% if m0.video and m0.video != "" %}<video src="{% include resolve_image.html src=m0.video %}" poster="{% include resolve_image.html src=m0.src %}" muted loop playsinline preload="metadata"></video>{% else %}<img src="{% include resolve_image.html src=m0.src %}" alt="" loading="lazy">{% endif %}</button><span class="stub"><span><span class="k">ARTIST</span><b>{{ sh.artist }}</b><span class="s">{{ sh.title }}</span></span><span class="meta">{{ sh.date }}{% if sh.venue and sh.venue != "" %}<br>{{ sh.venue }}{% endif %}</span></span>{% if sh.note and sh.note != "" %}<span class="note{% if lg %} long{% endif %}">{{ sh.note }}</span>{% endif %}{% if lg %}<button type="button" class="more">翻到背面讀 ↻</button>{% endif %}</span>{% if lg %}<span class="tb" aria-hidden="true"><span class="k">NOTE</span><span class="full">{{ sh.note }}</span><button type="button" class="turn" tabindex="-1">↺ 翻回正面</button></span>{% endif %}</span></div>
+{% assign lg = false %}{% if sh.note and sh.note.size > 90 %}{% assign lg = true %}{% endif %}<div class="tk{% if sh.media.size > 1 %} many{% endif %}" style="--r:{{ rs[r] }}deg"><span class="pp"><span class="front"><button type="button" class="v" data-i="{{ forloop.index0 }}" aria-label="{{ sh.artist }} {{ sh.title }}，打開照片與影片">{% if m0.video and m0.video != "" %}<video src="{% include resolve_image.html src=m0.video %}" poster="{% include resolve_image.html src=m0.src %}" muted loop playsinline preload="metadata"></video>{% else %}<img src="{% include resolve_image.html src=m0.src %}" alt="" loading="lazy">{% endif %}</button><span class="stub"><span><span class="k">ARTIST</span><b>{{ sh.artist }}</b><span class="s">{{ sh.title }}</span></span><span class="meta">{{ sh.date }}{% if sh.venue and sh.venue != "" %}<br><span class="vn">{{ sh.venue }}</span>{% endif %}</span></span>{% if sh.note and sh.note != "" %}<span class="note{% if lg %} long{% endif %}">{{ sh.note }}</span>{% endif %}{% if lg %}<button type="button" class="more">翻到背面讀 ↻</button>{% endif %}</span>{% if lg %}<span class="tb" aria-hidden="true"><span class="k">NOTE</span><span class="full">{{ sh.note }}</span><button type="button" class="turn" tabindex="-1">↺ 翻回正面</button></span>{% endif %}</span></div>
 {% endfor %}
 </div>
 <script type="application/json" id="pm">[{% for sh in d.shows %}[{% for m in sh.media %}{"s":{{ m.src | jsonify }},"v":{{ m.video | default: "" | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
@@ -98,6 +98,54 @@ body{margin:0;background:#0F3329;color:#F4F8FF;font-family:"Noto Sans TC",sans-s
   document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
   var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
   lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null;});
+})();
+</script>
+<style>
+.dv{position:fixed;inset:0;z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#F6F1E6;color:#14306E;overscroll-behavior:contain}
+.dv[hidden]{display:none}
+.dv-sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#0b1622;scrollbar-width:none}.dv-sl::-webkit-scrollbar{display:none}
+.dv-sl>*{flex:0 0 100%;width:100%;height:62vh;object-fit:contain;scroll-snap-align:start;background:#0b1622}
+.dv-dots{display:flex;gap:6px;justify-content:center;padding:10px 0 12px;background:#0b1622}.dv-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.35);transition:width .2s}.dv-dots i.on{width:16px;background:#FFB3C9}
+.dv-tx{padding:20px 22px 56px}.dv-tx .k{display:block;font-family:Outfit,sans-serif;font-size:11px;letter-spacing:.2em;color:#5A6E8F}
+.dv-tx b{display:block;font-family:"Noto Serif TC",serif;font-size:24px;margin-top:2px}.dv-tx .s{display:block;font-size:15px;margin-top:4px}
+.dv-tx .m{font-family:Outfit,sans-serif;font-size:13px;color:#5A6E8F;margin-top:8px;padding-bottom:16px;border-bottom:2px dashed rgba(20,48,110,.3)}
+.dv-tx .n{white-space:pre-line;font-size:15px;line-height:1.95;color:#3A4F70;margin-top:14px}
+.dv-x{position:fixed;top:12px;right:14px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:44px;cursor:pointer}
+@media (max-width:699px){
+.wall{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:16px!important;padding:24px 16px 64px!important}
+.tk{width:100%!important;transform:none!important;perspective:none!important}
+.tk.many::before,.tk.many::after,.tk .front::before,.tk .front::after{display:none!important}
+.tk .front{display:grid!important;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:150px;border-radius:4px;overflow:hidden;cursor:pointer}
+.tk .v{grid-row:1/3;grid-column:1;width:118px!important;height:100%!important;min-height:150px;margin:0!important;aspect-ratio:auto!important;border-right:2px dashed rgba(20,48,110,.3)}
+.tk .stub{grid-column:2;margin:0!important;padding:12px 14px 2px 14px!important;border-top:0!important;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px;transform:none!important}
+.tk .stub b{font-size:17px!important}.tk .stub .s{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tk .stub .meta{text-align:left!important;font-size:11px!important;margin-top:4px}.tk .stub .meta br{display:none}.tk .stub .meta .vn::before{content:"　"}
+.tk .note{grid-column:2;margin:4px 14px 12px!important;padding:0!important;font-size:12px!important;line-height:1.6!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical;overflow:hidden!important;white-space:normal!important;max-height:3.2em;align-self:start}
+.tk .more,.tk .tb{display:none!important}
+}
+</style>
+<div class="dv" role="dialog" aria-label="演出內容" hidden><button type="button" class="dv-x" aria-label="關閉">×</button><div class="dv-sl"></div><div class="dv-dots" aria-hidden="true"></div><div class="dv-tx"><span class="k">ARTIST</span><b></b><span class="s"></span><div class="m"></div><div class="n"></div></div></div>
+<script>
+(function(){
+  var mq=window.matchMedia('(max-width:699px)'),dv=document.querySelector('.dv'),sl=dv.querySelector('.dv-sl'),dots=dv.querySelector('.dv-dots'),from=null;
+  var data=[];try{data=JSON.parse(document.getElementById('pm').textContent);}catch(e){}
+  var tks=[].slice.call(document.querySelectorAll('.tk'));
+  function url(u){var img=document.querySelector('img[src$="'+u.split('/').pop()+'"],video[poster$="'+u.split('/').pop()+'"]');return u;}
+  function open(i,t){
+    var list=data[i]||[];sl.innerHTML='';dots.innerHTML='';
+    list.forEach(function(m,j){var el;if(m.v){el=document.createElement('video');el.src=m.v;el.poster=m.s;el.controls=true;el.playsInline=true;el.preload='metadata';}else{el=document.createElement('img');el.src=m.s;el.alt='';}sl.appendChild(el);var d=document.createElement('i');if(!j)d.className='on';dots.appendChild(d);});
+    dots.style.display=list.length>1?'':'none';
+    dv.querySelector('b').textContent=t.querySelector('.stub b').textContent;
+    dv.querySelector('.s').textContent=(t.querySelector('.stub .s')||{}).textContent||'';
+    var mt=t.querySelector('.stub .meta');dv.querySelector('.m').textContent=mt?mt.innerText.replace(/\n/g,'　'):'';
+    var full=t.querySelector('.tb .full')||t.querySelector('.note');dv.querySelector('.n').textContent=full?full.textContent:'';
+    from=t;dv.hidden=false;dv.scrollTop=0;sl.scrollLeft=0;document.documentElement.style.overflow='hidden';dv.querySelector('.dv-x').focus({preventScroll:true});
+  }
+  function close(){dv.hidden=true;sl.querySelectorAll('video').forEach(function(v){v.pause();});sl.innerHTML='';document.documentElement.style.overflow='';if(from){var f=from.querySelector('.v');f&&f.focus({preventScroll:true});}}
+  sl.addEventListener('scroll',function(){var k=Math.round(sl.scrollLeft/sl.clientWidth);[].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===k);});},{passive:true});
+  tks.forEach(function(t,i){t.addEventListener('click',function(e){if(!mq.matches)return;e.preventDefault();e.stopPropagation();open(i,t);},true);});
+  dv.querySelector('.dv-x').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(!dv.hidden&&e.key==='Escape')close();});
 })();
 </script>
 </body>
