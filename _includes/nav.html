@@ -73,18 +73,17 @@
     </div>
   </div>
 
-  {% comment %} 關於商業：創意設計／AI自動化／影像／影音 四個真實分類。這裡本來就有自己的真實頁面（/business/），
-  所以主項目文字仍然可以直接點進去，箭頭則是另外展開子分類清單，兩者互不衝突。 {% endcomment %}
+  {% comment %} 關於商業：主項目回首頁，子項目直接連到新版 /im-en/ 頁面（舊的 /business/ 已轉址）。 {% endcomment %}
   <div class="menu-group" data-group="business">
     <div class="menu-group-head">
-      <a href="{{ site.baseurl }}/business/" class="menu-group-label"><span class="flip-label"><span class="flip-inner"><span class="flip-front">關於商業</span><span class="flip-back">ABOUT BUSINESS</span></span></span></a>
+      <a href="{{ site.baseurl }}/" class="menu-group-label"><span class="flip-label"><span class="flip-inner"><span class="flip-front">關於商業</span><span class="flip-back">ABOUT BUSINESS</span></span></span></a>
       <button class="menu-expand-btn" onclick="toggleMenuGroup(this)" aria-label="展開或收合子選單">▾</button>
     </div>
     <div class="menu-group-body">
       <div class="menu-sublist">
-        <a href="{{ site.baseurl }}/business/#biz-brand-design" class="menu-sub-link">創意設計 Creative Graphics</a>
-        <a href="{{ site.baseurl }}/business/#biz-ai-automation" class="menu-sub-link">品牌數位建置｜Digital Build</a>
-        <a href="{{ site.baseurl }}/business/#biz-brand" class="menu-sub-link">影像 Photography</a>
+        <a href="{{ site.baseurl }}/im-en/creative-graphics/" class="menu-sub-link">創意設計 Creative Graphics</a>
+        <a href="{{ site.baseurl }}/im-en/brand-image/" class="menu-sub-link">品牌數位建置｜Digital Build</a>
+        <a href="{{ site.baseurl }}/im-en/photography/" class="menu-sub-link">影像 Photography</a>
         <div class="menu-video-item" id="menuVideoToggle" onclick="toggleMenuVideoSub(event)">
           <span>影音 Video</span>
           <span class="menu-video-toggle-icon">+</span>
@@ -92,8 +91,7 @@
         <div class="menu-video-subpanel" id="menuVideoSubpanel">
           <div class="menu-video-sub-inner">
             {% for cat in site.data.business.video.categories %}
-            {% assign key = cat.id | default: cat.label %}
-            <a href="{{ site.baseurl }}/business/#biz-video--{{ key | url_encode }}" class="menu-video-sub-link"><span class="cn">{{ cat.label }}</span></a>
+            <a href="{{ site.baseurl }}/im-en/video/" class="menu-video-sub-link"><span class="cn">{{ cat.label }}</span></a>
             {% endfor %}
           </div>
         </div>
