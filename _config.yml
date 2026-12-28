@@ -45,6 +45,15 @@ defaults:
     values:
       layout: imen-article
       menu_group: journal
+  # 後台登入頁、圖片清單不放進 sitemap（頁面照常可用）
+  - scope:
+      path: "admin"
+    values:
+      sitemap: false
+  - scope:
+      path: "images/images-README.md"
+    values:
+      sitemap: false
 
 plugins:
   - jekyll-seo-tag
