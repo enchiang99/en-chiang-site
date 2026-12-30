@@ -1,0 +1,12 @@
+{%- assign d = site.data.business["ai-creation"] -%}
+<div class="wk aiw"><section class="demo"><div class="shelves" data-ref="setShelf">
+{%- assign rows = d.works | size | divided_by: 1 -%}
+<div class="shelf">
+{%- for w in d.works -%}
+{%- assign r = forloop.index0 | modulo: 2 -%}
+<a class="it{% if r == 1 %} b{% endif %}" style="aspect-ratio:{{ w.ratio | default: '9/16' }}" href="{{ w.link }}" target="_blank" rel="noopener" aria-label="在 Instagram 觀看 En Chiang 個人創作 {{ forloop.index }}">
+{%- if w.video and w.video != "" -%}<video src="{{ w.video }}" poster="{{ w.cover }}" muted loop playsinline preload="metadata"></video>
+{%- else -%}<img src="{{ w.cover }}" alt="En Chiang 個人創作 實相 ft. AI" loading="lazy">{%- endif -%}</a>
+{%- if forloop.index == 2 -%}<i class="brk" aria-hidden="true"></i>{%- endif -%}
+{%- endfor -%}
+</div></div></section></div>
