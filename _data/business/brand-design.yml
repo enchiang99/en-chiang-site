@@ -10,6 +10,9 @@ albums:
     link: null
     tall: true
     photos:
+      - src: /images/tenland-2026-review.jpg
+        caption: null
+        video: /images/tenland-2026-review.mp4
       - src: /images/tenland-christmas-gift-tree.jpg
         caption: null
         video: /images/tenland-christmas-gift-tree.mp4
