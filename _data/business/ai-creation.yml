@@ -1,8 +1,8 @@
 # 03 個人創作｜實相 ft. AI — 依序排列，點擊開啟 IG
 works:
   - link: https://www.instagram.com/p/DhiUhJDkaHL/
-    cover: /images/ai-creation/mock-1.jpg
-    video: ""
+    cover: /images/ai-creation/my-collection.jpg
+    video: /images/ai-creation/my-collection.mp4
     ratio: "3/4"
   - link: https://www.instagram.com/reel/Dgr3Bg7SBpF/
     cover: /images/ai-creation/enchiang-credits.jpg
@@ -13,6 +13,6 @@ works:
     video: ""
     ratio: "4/5"
   - link: https://www.instagram.com/reel/DhaRWnKRiAj/
-    cover: /images/ai-creation/mock-4.jpg
-    video: ""
+    cover: /images/ai-creation/stage-design.jpg
+    video: /images/ai-creation/stage-design.mp4
     ratio: "9/16"
