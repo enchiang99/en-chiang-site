@@ -77,4 +77,7 @@ albums:
   - title: 花總
     page: ip
     cover: /im-en/assets/ip-hua.png
-    status: 執行中
+    link: https://www.instagram.com/xin14993/
+    social_links:
+      - platform: instagram
+        url: https://www.instagram.com/xin14993/
