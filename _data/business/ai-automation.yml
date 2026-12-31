@@ -66,7 +66,14 @@ albums:
   - title: V總監
     page: ip
     cover: /im-en/assets/ip-v.png
-    status: 執行中
+    link: https://www.youtube.com/@less.by.v
+    social_links:
+      - platform: youtube
+        url: https://www.youtube.com/@less.by.v
+      - platform: instagram
+        url: https://www.instagram.com/less.by.v/
+      - platform: facebook
+        url: https://www.facebook.com/profile.php?id=61595395449781
   - title: 花總
     page: ip
     cover: /im-en/assets/ip-hua.png
