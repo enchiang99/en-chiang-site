@@ -56,6 +56,13 @@ albums:
     page: site
     cover: /im-en/assets/site-tenland-uiux.jpg
     link: /im-en/brand-image/tenland-uiux/
+  - title: 嵐寶 | tenland
+    page: ip
+    cover: /im-en/assets/ip-tenland.png
+    link: https://www.youtube.com/@tenlandtw/shorts
+    social_links:
+      - platform: youtube
+        url: https://www.youtube.com/@tenlandtw/shorts
   - title: V總監
     page: ip
     cover: /im-en/assets/ip-v.png
