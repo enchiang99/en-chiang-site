@@ -1,8 +1,8 @@
 {%- comment -%} I'm EN 新版文章頁內容。doc = 文章（collection document）。相簿：一疊攤開，點照片放大 {%- endcomment -%}
 {% assign d = include.doc %}
-{% case d.collection %}{% when "about_en" %}{% assign no = "06" %}{% assign zh = "關於 EN" %}{% assign g = "#C9D8FF,#9DB8FF" %}{% when "about_love" %}{% assign no = "07" %}{% assign zh = "關於愛" %}{% assign g = "#FFE3EC,#FFB3C9" %}{% else %}{% assign no = "08" %}{% assign zh = "關於生活" %}{% assign g = "#DDF7EC,#9FE3C8" %}{% endcase %}
+{% case d.collection %}{% when "about_en" %}{% assign no = "07" %}{% assign anc = "06" %}{% assign zh = "關於 EN" %}{% assign g = "#C9D8FF,#9DB8FF" %}{% when "about_love" %}{% assign no = "08" %}{% assign anc = "07" %}{% assign zh = "關於愛" %}{% assign g = "#FFE3EC,#FFB3C9" %}{% else %}{% assign no = "09" %}{% assign anc = "08" %}{% assign zh = "關於生活" %}{% assign g = "#DDF7EC,#9FE3C8" %}{% endcase %}
 <div class="ia">
-<a class="ia-back" href="/im-en/detail/#{{ no }}">← Detail EN</a>
+<a class="ia-back" href="/im-en/detail/#{{ anc }}">← Detail EN</a>
 <article class="ia-art">
 <span class="ia-tag" style="background:linear-gradient(160deg,{{ g }})">{{ no }} {{ zh }}</span>
 <h1>{{ d.title }}</h1>

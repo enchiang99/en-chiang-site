@@ -1,7 +1,7 @@
 ---
 layout: null
 title: "En Chiang 的日記與文章｜Detail EN｜I'm EN"
-description: "En Chiang 的日記與文章：06 關於 EN、07 關於愛、08 關於生活。"
+description: "En Chiang 的日記與文章：07 關於 EN、08 關於愛、09 關於生活。"
 permalink: /im-en/detail/
 ---
 
@@ -236,17 +236,17 @@ img,video{display:block;width:100%;height:100%;object-fit:cover}
 </head>
 <body>
 
-<div class="pg"><section class="hero" style="background:radial-gradient(circle at 78% 30%,#FFE3EC 0,rgba(255,227,236,0) 40%),linear-gradient(160deg,#C9D8FF 0%,#9FE3C8 55%,#8EC6EE 100%)"><a class="back" href="/">← I'M EN</a><span class="act">ACTION III</span><span class="no" aria-hidden="true">06–08</span><h1 class="t">Detail EN</h1><span class="en">關於 EN・關於愛・關於生活</span></section>
-{% assign cols = "about_en,about_love,about_daily" | split: "," %}{% assign nos = "06,07,08" | split: "," %}{% assign zh = "關於 EN,關於愛,關於生活" | split: "," %}{% assign ens = "ABOUT EN,ABOUT LOVE,ABOUT LIFE" | split: "," %}
+<div class="pg"><section class="hero" style="background:radial-gradient(circle at 78% 30%,#FFE3EC 0,rgba(255,227,236,0) 40%),linear-gradient(160deg,#C9D8FF 0%,#9FE3C8 55%,#8EC6EE 100%)"><a class="back" href="/">← I'M EN</a><span class="act">ACTION III</span><span class="no" aria-hidden="true">07–09</span><h1 class="t">Detail EN</h1><span class="en">關於 EN・關於愛・關於生活</span></section>
+{% assign cols = "about_en,about_love,about_daily" | split: "," %}{% assign nos = "06,07,08" | split: "," %}{% assign dnos = "07,08,09" | split: "," %}{% assign zh = "關於 EN,關於愛,關於生活" | split: "," %}{% assign ens = "ABOUT EN,ABOUT LOVE,ABOUT LIFE" | split: "," %}
 <section class="dsec"><div class="stage sopen green"><ul class="rack dal">
 {% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" | reverse %}{% assign cv = nil %}
 {% for a in arts %}{% for al in a.albums %}{% if cv == nil and al.hidden != true %}{% for p in al.photos %}{% if cv == nil and p.src and p.src != "" %}{% assign cv = p.src %}{% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
-<li class="rk" id="{{ nos[i] }}"><button type="button" class="rk-a" data-k="{{ i }}" aria-controls="tl{{ nos[i] }}" aria-expanded="false" aria-label="{{ zh[i] }}，看曲目"><span class="rk-v" aria-hidden="true"></span><span class="rk-s">{% if cv %}<img src="{% include resolve_image.html src=cv %}" alt="" loading="lazy">{% else %}<span class="none" aria-hidden="true">EN</span>{% endif %}</span></button><div class="rk-m"><b>{{ nos[i] }}</b><h2>{{ zh[i] }}</h2><span class="dt">{{ ens[i] }}</span></div></li>
+<li class="rk" id="{{ nos[i] }}"><button type="button" class="rk-a" data-k="{{ i }}" aria-controls="tl{{ nos[i] }}" aria-expanded="false" aria-label="{{ zh[i] }}，看曲目"><span class="rk-v" aria-hidden="true"></span><span class="rk-s">{% if cv %}<img src="{% include resolve_image.html src=cv %}" alt="" loading="lazy">{% else %}<span class="none" aria-hidden="true">EN</span>{% endif %}</span></button><div class="rk-m"><b>{{ dnos[i] }}</b><h2>{{ zh[i] }}</h2><span class="dt">{{ ens[i] }}</span></div></li>
 {% endfor %}
 </ul></div>
 <div class="liners">
 {% for c in cols %}{% assign i = forloop.index0 %}{% assign arts = site[c] | sort: "date" %}
-<section class="liner" id="tl{{ nos[i] }}" aria-labelledby="tlh{{ nos[i] }}"><header><span>TRACKLIST</span><h3 id="tlh{{ nos[i] }}">{{ nos[i] }} {{ zh[i] }}</h3></header><ol>
+<section class="liner" id="tl{{ nos[i] }}" aria-labelledby="tlh{{ nos[i] }}"><header><span>TRACKLIST</span><h3 id="tlh{{ nos[i] }}">{{ dnos[i] }} {{ zh[i] }}</h3></header><ol>
 {% for a in arts %}<li><a href="{{ a.url | relative_url }}"><i>{{ forloop.index }}</i><span class="tx"><b>{{ a.title }}</b><span>{{ a.content | strip_html | strip_newlines | strip | truncate: 40 }}</span></span><em>{{ a.date_label | default: a.date | date: "%Y.%m" }}</em></a></li>
 {% endfor %}</ol></section>
 {% endfor %}
